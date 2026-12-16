@@ -6,7 +6,7 @@
 
 ## Download
 
-Open **[Telegram](https://t.me/coganTWRP)** → the **`PAKET-OrangeFox-…`** package (not `PAKET-TWRP-…`, which is TWRP). The firmware version in its title must **match** your HyperOS (*Settings → About phone*).
+Open **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** (or [Telegram](https://t.me/coganTWRP)) → an **`OrangeFox ofox-v…`** release, package **`PAKET-OrangeFox-…`** (not `PAKET-TWRP-…`, which is TWRP). The firmware version in its title must **match** your HyperOS (*Settings → About phone*).
 
 | File | Use |
 |---|---|

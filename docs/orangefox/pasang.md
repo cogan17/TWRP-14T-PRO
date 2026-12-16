@@ -6,7 +6,7 @@
 
 ## Unduh
 
-Buka **[Telegram](https://t.me/coganTWRP)** → paket **`PAKET-OrangeFox-…`** (bukan `PAKET-TWRP-…`). Versi firmware di nama filenya harus **sama** dengan HyperOS-mu (*Setelan → Tentang ponsel*).
+Buka **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** (atau [Telegram](https://t.me/coganTWRP)) → rilis **`OrangeFox ofox-v…`**, paket **`PAKET-OrangeFox-…`** (bukan `PAKET-TWRP-…`). Versi firmware di nama filenya harus **sama** dengan HyperOS-mu (*Setelan → Tentang ponsel*).
 
 | File | Guna |
 |---|---|
