@@ -60,15 +60,16 @@ Same as installing: flash the new package zip in OrangeFox (**Files** → tap th
 | From | How |
 |---|---|
 | **OrangeFox** | **Files** → tap the TWRP package zip (`PAKET-TWRP-…zip`, v1.4+) → **Install ZIP** → swipe |
+| **OrangeFox** (image) | **Files** → tap `TWRP-rothko-….img` → **Install Image** → pick **`vendor_boot`** → swipe |
 | **PC** | Phone in FASTBOOT → **`3-KEMBALI-KE-TWRP.bat`** |
 
-> ⛔ **Don't install a TWRP or STOK image through Install Image in OrangeFox.** A TWRP image written via Install Image → `vendor_boot` came out corrupted and TWRP looped on the Mi logo (kernel panic, proven on the phone on 16 Dec 2026, without pressing Install Ramdisk); the same file installed from the TWRP package zip works. A STOK image through that route is untested. The only image proven safe in Install Image → `vendor_boot` is OrangeFox's own.
+> ⚠️ **Install Image doesn't check the file.** An image that got corrupted while downloading is still written, and the phone then loops on the Mi logo (happened on 16 Dec 2026; after a fresh download the same image installed fine). The package zip is safer, because it checks the sha256 before writing. If you use an image, first compare its sha256 with the one on the release page: in the OrangeFox **Terminal** `sha256sum <file>`, or on a PC `certutil -hashfile <file> SHA256`.
 
 > ⚠️ In the Indonesian OrangeFox UI, **"Muat" means *Mount***, not Install. Installing a file always starts from **Files** (tap the file).
 
 ## Back to stock (no custom recovery)
 
-Phone in FASTBOOT → **`2-KEMBALIKAN-STOK.bat`**. Use a PC: installing `STOK-vendor_boot-….img` through Install Image in OrangeFox is untested (see the warning above).
+Phone in FASTBOOT → **`2-KEMBALIKAN-STOK.bat`**. Or in OrangeFox: **Files** → `STOK-vendor_boot-….img` → **Install Image** → **`vendor_boot`**.
 
 ## ⚠️ Important
 

@@ -17,7 +17,7 @@ A full file manager. **Every install starts here** — tap the file:
 | Tapped file | Option | |
 |---|---|---|
 | `.zip` | **Install ZIP** → **Swipe to Install** | ✅ TWRP/OrangeFox packages, AnyKernel3 kernels |
-| `.img` | **Install Image** → pick the **Partition** → swipe | ⚠️ pick the right one: OrangeFox → `vendor_boot`, kernel → `boot`, patched root → `init_boot`. ⛔ Not for TWRP/STOK images (TWRP proven to bootloop) — use the TWRP package zip or a BAT from a PC |
+| `.img` | **Install Image** → pick the **Partition** → swipe | ⚠️ pick the right one: recovery → `vendor_boot`, kernel → `boot`, patched root → `init_boot`. Install Image doesn't check the file: compare the image's sha256 with the release page first |
 | other files | copy, move, rename, delete, zip/unzip, view/edit text | ⚠️ careful when deleting |
 
 The **`STOK-…`** file removes the custom recovery — don't mix it up with `OrangeFox-…`/`TWRP-…`.
@@ -71,7 +71,6 @@ On this phone the recovery lives in **`vendor_boot`**, split in two parts like s
 - **Fix recovery bootloop**, **Inject OrangeFox** — if they show up, don't use them.
 - **Install Magisk / KernelSU from recovery** (under *More*) — install root via [Root & Kernel](../root-dan-kernel.en.md) instead.
 - **Install Ramdisk** and **Flash to both slots** on the Install Image page, **Switch slots** under Reboot.
-- **Install Image** with a TWRP or STOK image to `vendor_boot` — the TWRP image comes out corrupted and loops on the Mi logo (proven on 16 Dec 2026).
 - **Remove FRP** (Fox Addons), **Disable DM-Verity / Forced Encryption** (Settings → OTA & ROM).
 - OrangeFox's OTA menus — to update HyperOS follow [Update HyperOS](../update-hos.en.md).
 
