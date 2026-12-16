@@ -62,7 +62,7 @@ Next: [how to enter TWRP →](masuk-twrp.en.md)
 
 ## How to download the package
 
-1. Open **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)**. Every version has its own pre-release, e.g. `v2.1 · OS3.0.302.0.WNNIDXM` (TWRP) or `OrangeFox ofox-v1.6 · …`.
+1. Open **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)**. Every version has its own pre-release, e.g. `v2.2 · OS3.0.302.0.WNNIDXM` (TWRP) or `OrangeFox ofox-v1.7 · …`.
 2. Pick the newest version whose firmware **matches** your HyperOS.
 3. Download **`PAKET-TWRP-rothko-...zip`** (*package*, ~88 MB) — for installing from a PC, or flash it straight in TWRP (v1.4+). The same release also has `TWRP-rothko-…img` and `STOK-vendor_boot-…img`.
 

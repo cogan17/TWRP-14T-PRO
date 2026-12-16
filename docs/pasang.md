@@ -60,7 +60,7 @@ Lanjut: [cara masuk TWRP →](masuk-twrp.md)
 
 ## Cara unduh paket
 
-1. Buka **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)**. Setiap versi punya pre-release sendiri, mis. `v2.1 · OS3.0.302.0.WNNIDXM` (TWRP) atau `OrangeFox ofox-v1.6 · …`.
+1. Buka **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)**. Setiap versi punya pre-release sendiri, mis. `v2.2 · OS3.0.302.0.WNNIDXM` (TWRP) atau `OrangeFox ofox-v1.7 · …`.
 2. Pilih versi terbaru yang firmware-nya **sama** dengan HyperOS-mu.
 3. Unduh **`PAKET-TWRP-rothko-...zip`** (~88 MB) — untuk pasang lewat PC, atau di-flash langsung di TWRP (v1.4+). Di rilis yang sama ada juga `TWRP-rothko-…img` dan `STOK-vendor_boot-…img`.
 
