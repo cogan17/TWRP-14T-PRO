@@ -172,12 +172,13 @@ Every install **starts here**. OrangeFox has no separate "Install" menu — **ta
 
 | File | Partition |
 |---|---|
-| `OrangeFox-…img`, `TWRP-…img`, `STOK-vendor_boot-…img` | **`vendor_boot`** |
+| `OrangeFox-…img` | **`vendor_boot`** |
 | kernel `boot.img` | `boot` |
 | patched root `init_boot` | `init_boot` |
 
 > ⛔ Never write a recovery to `boot` or `init_boot`.
 > ⛔ On the **Install Image** page, leave **Flash to both slots** off (the default) and **don't** press **Install Ramdisk**.
+> ⛔ **Don't install a TWRP or STOK image through Install Image in OrangeFox.** A TWRP image written via Install Image → `vendor_boot` came out corrupted and TWRP looped on the Mi logo (kernel panic, proven on the phone on 16 Dec 2026, without pressing Install Ramdisk); the same file installed from the TWRP package zip works. A STOK image through that route is untested. The only image proven safe in Install Image → `vendor_boot` is OrangeFox's own. TWRP: use the TWRP package zip or `3-KEMBALI-KE-TWRP.bat`; stock: `2-KEMBALIKAN-STOK.bat`.
 
 **Options on the Install ZIP page:**
 
@@ -360,8 +361,8 @@ None of these erase data.
 
 | Goal | In OrangeFox | From a PC (FASTBOOT) |
 |---|---|---|
-| **TWRP** | **Files** → `PAKET-TWRP-…zip` (v1.4+) → **Swipe to Install**; or `TWRP-rothko-….img` → **Install Image** → **`vendor_boot`** → swipe | **`3-KEMBALI-KE-TWRP.bat`** |
-| **Stock** (no custom recovery) | **Files** → `STOK-vendor_boot-….img` → **Install Image** → **`vendor_boot`** → swipe → **Reboot → System** | **`2-KEMBALIKAN-STOK.bat`** |
+| **TWRP** | **Files** → `PAKET-TWRP-…zip` (v1.4+) → **Swipe to Install** (not the TWRP image through Install Image: proven to bootloop) | **`3-KEMBALI-KE-TWRP.bat`** |
+| **Stock** (no custom recovery) | Use a PC (the STOK image through Install Image is untested) | **`2-KEMBALIKAN-STOK.bat`** |
 
 The OrangeFox package already carries the latest released TWRP image and the STOK image.
 
