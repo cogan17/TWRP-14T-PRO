@@ -32,13 +32,15 @@ jobs:
         run: |
           # version, build commit (BUILD-INFO), TWRP version an OrangeFox package carried
           while read -r ver commit twrp; do
-            if gh api "repos/$R/releases/tags/$ver" --jq '.assets[].name' | grep -q '^PAKET-'; then
+            n=$(gh api "repos/$R/releases/tags/$ver" --jq '[.assets[].name | select(startswith("PAKET-"))] | length')
+            if [ "$n" != 0 ]; then
               echo "::notice title=$ver::sudah punya PAKET, dilewati"; continue
             fi
             mkdir -p "dl/$ver"
             gh release download "$ver" -R "$R" -p '*.img' -D "dl/$ver"
             stok=$(ls "dl/$ver"/STOK-vendor_boot-*.img)
-            img=$(ls "dl/$ver"/TWRP-rothko-*.img "dl/$ver"/OrangeFox-rothko-*.img 2>/dev/null)
+            # TWRP-rothko-… or OrangeFox-rothko-… (one glob: ls of a missing pattern exits 2, run 49686990031)
+            img=$(ls "dl/$ver"/*-rothko-*.img)
             .github/scripts/paket_arsip.sh "$ver" "$commit" "$img" "$stok" "w/$ver" $twrp
             echo "$ver" >> made.txt
           done <<'LIST'
