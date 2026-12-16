@@ -10,7 +10,7 @@ Mau menghapus TWRP dan kembali seperti semula? **Data tidak dihapus.** Ini juga 
 
 1. Masuk mode **FASTBOOT**: dari HP mati, tahan **Power + Volume Bawah**.
 2. Colok kabel ke PC.
-3. Jalankan **`2-KEMBALIKAN-STOK.bat`**.
+3. Jalankan **`2-KEMBALIKAN-STOK.bat`**. Kalau versi HyperOS yang ditampilkan sama dengan HP-mu, ketik **Y** lalu Enter.
 4. Tunggu sampai **BERHASIL** — HP menyala ulang ke HyperOS normal.
 
 Skrip memeriksa file stok (cek SHA256) sebelum menulis, jadi aman.

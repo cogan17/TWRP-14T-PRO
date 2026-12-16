@@ -23,7 +23,7 @@ Memasang TWRP ke Xiaomi 14T Pro (rothko) lewat **platform-tools** dan skrip `.ba
 2. Matikan HP. Tahan **Power + Volume Bawah** sampai muncul tulisan **FASTBOOT**.
 3. Sambungkan HP ke komputer dengan kabel.
 4. Buka folder `platform-tools`, klik dua kali **`1-PASANG-TWRP.bat`**.
-5. Ikuti petunjuk di layar. Tunggu sampai tertulis **BERHASIL** — HP menyala sendiri ke Android.
+5. Ikuti petunjuk di layar. Skrip menampilkan versi HyperOS paket; kalau sama dengan *Setelan → Tentang ponsel*, ketik **Y** lalu Enter. Tunggu sampai tertulis **BERHASIL** — HP menyala sendiri ke Android.
 
 > ✅ Kalau muncul `HP terdeteksi: rothko` lalu `BERHASIL`, pemasangan sukses.
 

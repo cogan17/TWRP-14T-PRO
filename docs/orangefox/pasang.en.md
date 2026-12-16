@@ -43,7 +43,7 @@ The zip checks the phone and the file, writes OrangeFox to `vendor_boot`, then r
 
 1. Extract the package into the **platform-tools** folder.
 2. Power off → hold **Power + Volume Down** until **FASTBOOT** → plug in the cable.
-3. Double-click **`1-PASANG-ORANGEFOX.bat`** → follow the prompts.
+3. Double-click **`1-PASANG-ORANGEFOX.bat`** → follow the prompts. If the HyperOS version it shows matches your phone, type **Y** and press Enter.
 
 ### First start
 

@@ -3,6 +3,7 @@
 OUTFD=$2; ZIP=$3
 say() { echo "ui_print $1" > /proc/self/fd/$OUTFD; echo ui_print > /proc/self/fd/$OUTFD; }
 say "TWRP rothko - update ke @TWRP_IMG@"
+say "Paket ini HANYA untuk HyperOS @VERSION@ (ROM stok). Versi lain atau custom ROM bisa bootloop."
 unzip -p "$ZIP" "@TWRP_IMG@" > /tmp/twrp-baru.img
 hasil=$(unzip -p "$ZIP" twrp-update.sh | tr -d '\r' | sh)
 rm -f /tmp/twrp-baru.img

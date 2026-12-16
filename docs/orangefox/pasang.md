@@ -43,7 +43,7 @@ Zip mengecek HP & file, menulis OrangeFox ke `vendor_boot`, lalu memeriksa ulang
 
 1. Ekstrak paket ke folder **platform-tools**.
 2. Matikan HP → tahan **Power + Volume Bawah** sampai **FASTBOOT** → sambungkan kabel.
-3. Klik dua kali **`1-PASANG-ORANGEFOX.bat`** → ikuti petunjuk.
+3. Klik dua kali **`1-PASANG-ORANGEFOX.bat`** → ikuti petunjuk. Kalau versi HyperOS yang ditampilkan sama dengan HP-mu, ketik **Y** lalu Enter.
 
 ### Pertama kali masuk
 
