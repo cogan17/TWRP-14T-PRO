@@ -17,7 +17,7 @@ File manager lengkap. **Semua pemasangan dimulai dari sini** — ketuk file-nya:
 | File yang diketuk | Pilihan | |
 |---|---|---|
 | `.zip` | **Pasang Zip** → **Gesek untuk Menginstal** | ✅ paket TWRP/OrangeFox, kernel AnyKernel3 |
-| `.img` | **Pasang Image** → pilih **Partisi** → geser | ⚠️ pilih yang benar: recovery → `vendor_boot`, kernel → `boot`, root patch → `init_boot` |
+| `.img` | **Pasang Image** → pilih **Partisi** → geser | ⚠️ pilih yang benar: OrangeFox → `vendor_boot`, kernel → `boot`, root patch → `init_boot`. ⛔ Image TWRP/STOK jangan lewat sini (TWRP terbukti bootloop) — pakai zip paket TWRP atau BAT dari PC |
 | file lain | salin, pindah, ganti nama, hapus, zip/unzip, lihat/edit teks | ⚠️ hati-hati menghapus |
 
 File **`STOK-…`** menghapus recovery kustom — jangan tertukar dengan `OrangeFox-…`/`TWRP-…`.
@@ -71,6 +71,7 @@ Di HP ini recovery tinggal di **`vendor_boot`** dengan susunan dua bagian sepert
 - **Fix recovery bootloop**, **Inject OrangeFox** — kalau muncul, jangan dipakai.
 - **Pasang Magisk / KernelSU dari recovery** (di *Lainnya*) — pasang root lewat [Root & Kernel](../root-dan-kernel.md) saja.
 - **Instal Ramdisk** dan **Flash ke kedua slot** di halaman Pasang Image, **Beralih slot** di Mulai ulang.
+- **Pasang Image** dengan image TWRP atau STOK ke `vendor_boot` — image TWRP jadi rusak dan muter di logo Mi (terbukti 16 Des 2026).
 - **Remove FRP** (Addon C++), **Nonaktifkan DM-Verity / Enkripsi Paksa** (Pengaturan → OTA & ROM).
 - Menu OTA OrangeFox — untuk update HyperOS ikuti [Update HyperOS](../update-hos.md).
 

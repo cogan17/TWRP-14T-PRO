@@ -27,6 +27,8 @@ If something goes wrong, **don't guess** — grab a log and send it.
 | APKs won't install after a factory reset | FRP | [Reset & FRP](../reset-dan-frp.en.md) |
 | Restoring Data fails with `extractTarFork() … 255` | An old TWRP bug | ofox-v1.0 already carries the fix; emergency: [Backup → Restoring Data](../backup.en.md#restoring-data) |
 | Want to go back to TWRP | — | [Install & Go Back](pasang.en.md#back-to-twrp) |
+| TWRP loops on the Mi logo after installing it from OrangeFox | The TWRP image went through **Install Image** → it was written corrupted (proven on 16 Dec 2026) | FASTBOOT → `3-KEMBALI-KE-TWRP.bat`, or boot OrangeFox and install the **TWRP package zip** |
+| A `.bat` fails with `partition does not exist` | An old `fastboot` from another folder was used, not the one from platform-tools | Extract the package into the **latest platform-tools** folder and run the `.bat` from there; nothing was written, so retrying is safe |
 
 ## Most useful to send
 

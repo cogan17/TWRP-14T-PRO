@@ -172,12 +172,13 @@ Semua pemasangan **dimulai dari sini**. Di OrangeFox tidak ada menu "Install" te
 
 | File | Partisi |
 |---|---|
-| `OrangeFox-…img`, `TWRP-…img`, `STOK-vendor_boot-…img` | **`vendor_boot`** |
+| `OrangeFox-…img` | **`vendor_boot`** |
 | kernel `boot.img` | `boot` |
 | `init_boot` hasil patch root | `init_boot` |
 
 > ⛔ Jangan pernah menulis recovery ke `boot` atau `init_boot`.
 > ⛔ Di halaman **Pasang Image**, biarkan **Flash ke kedua slot** mati (bawaan) dan **jangan** tekan **Instal Ramdisk**.
+> ⛔ **Jangan pasang image TWRP atau STOK lewat Pasang Image di OrangeFox.** Image TWRP yang ditulis lewat Pasang Image → `vendor_boot` rusak dan TWRP muter di logo Mi (kernel panic, terbukti di HP 16 Des 2026, tanpa menekan Instal Ramdisk); file yang sama lewat zip paket TWRP berjalan normal. Image STOK lewat jalur itu belum teruji. Yang sudah terbukti aman di Pasang Image → `vendor_boot` hanya image OrangeFox. TWRP: pakai zip paket TWRP atau `3-KEMBALI-KE-TWRP.bat`; stok: `2-KEMBALIKAN-STOK.bat`.
 
 **Opsi di halaman Pasang Zip:**
 
@@ -360,8 +361,8 @@ Semua cara di bawah **tidak menghapus data**.
 
 | Tujuan | Di OrangeFox | Lewat PC (FASTBOOT) |
 |---|---|---|
-| **TWRP** | **Berkas** → zip `PAKET-TWRP-…zip` (v1.4+) → **Gesek untuk Menginstal**; atau `TWRP-rothko-….img` → **Pasang Image** → **`vendor_boot`** → geser | **`3-KEMBALI-KE-TWRP.bat`** |
-| **Stok** (tanpa recovery kustom) | **Berkas** → `STOK-vendor_boot-….img` → **Pasang Image** → **`vendor_boot`** → geser → **Mulai ulang → Sistem** | **`2-KEMBALIKAN-STOK.bat`** |
+| **TWRP** | **Berkas** → zip `PAKET-TWRP-…zip` (v1.4+) → **Gesek untuk Menginstal** (bukan image TWRP lewat Pasang Image: terbukti bootloop) | **`3-KEMBALI-KE-TWRP.bat`** |
+| **Stok** (tanpa recovery kustom) | Pakai PC (image STOK lewat Pasang Image belum teruji) | **`2-KEMBALIKAN-STOK.bat`** |
 
 Paket OrangeFox sudah membawa image TWRP rilis terbaru dan image STOK.
 
