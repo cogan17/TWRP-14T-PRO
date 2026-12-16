@@ -1,0 +1,83 @@
+name: Lengkapi paket arsip (sekali pakai)
+
+# Button (owner, 16 Dec 2026): archived versions whose package zip was not kept get it back, rebuilt
+# with Verify's package step at the build commit (.github/scripts/paket_arsip.sh), so it is the same
+# package as then apart from zip timestamps; the image inside must equal the released image.
+# Versions that already have a PAKET are skipped. Remove this file after use.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  paket:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Buat paket / Build packages
+        run: |
+          # version, build commit (BUILD-INFO), TWRP version an OrangeFox package carried
+          while read -r ver commit twrp; do
+            if gh api "repos/$R/releases/tags/$ver" --jq '.assets[].name' | grep -q '^PAKET-'; then
+              echo "::notice title=$ver::sudah punya PAKET, dilewati"; continue
+            fi
+            mkdir -p "dl/$ver"
+            gh release download "$ver" -R "$R" -p '*.img' -D "dl/$ver"
+            stok=$(ls "dl/$ver"/STOK-vendor_boot-*.img)
+            img=$(ls "dl/$ver"/TWRP-rothko-*.img "dl/$ver"/OrangeFox-rothko-*.img 2>/dev/null)
+            .github/scripts/paket_arsip.sh "$ver" "$commit" "$img" "$stok" "w/$ver" $twrp
+            echo "$ver" >> made.txt
+          done <<'LIST'
+          v1.2 d364329
+          v1.3 5348be9
+          v1.4 b6d4089
+          v1.6 011bd16
+          v1.8 c8df176
+          ofox-v1.1 ea52e17 v1.6
+          ofox-v1.2 e653211 v1.8
+          LIST
+
+      # signed like a Verify package (gh attestation verify)
+      - uses: actions/attest@v4
+        if: hashFiles('w/*/PAKET-*.zip') != ''
+        with:
+          subject-path: w/*/PAKET-*.zip
+
+      - name: Unggah / Upload
+        if: hashFiles('w/*/PAKET-*.zip') != ''
+        run: |
+          for ver in $(cat made.txt); do
+            z=$(ls "w/$ver"/PAKET-*.zip)
+            gh release upload "$ver" "$z" -R "$R"
+            id=$(gh api "repos/$R/releases/tags/$ver" --jq .id)
+            gh api "repos/$R/releases/$id" --jq .body > body.md
+            python3 -I - body.md "$(basename "$z")" <<'PY'
+          import sys
+          p, z = sys.argv[1:]
+          out = []
+          for l in open(p).read().splitlines():
+              if l.startswith('Paket zip versi ini tidak tersimpan'):
+                  out.append('PAKET dibuat ulang 16 Des 2026 dengan langkah paket Verify di commit build (templat saat itu); image di dalamnya sama dengan image rilis. / Package rebuilt 16 Dec 2026 with Verify\'s package step at the build commit; the image inside is the released one.')
+              elif l.startswith('File: '):
+                  out.append(l.rstrip('.') + ', ' + z + '.')
+              else:
+                  out.append(l)
+          open(p, 'w').write('\n'.join(out) + '\n')
+          PY
+            gh api -X PATCH "repos/$R/releases/$id" -F body=@body.md >/dev/null
+            echo "::notice title=$ver::$(basename "$z") $(sha256sum "$z" | cut -c1-12)"
+          done
