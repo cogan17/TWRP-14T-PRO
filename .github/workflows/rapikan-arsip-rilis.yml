@@ -1,7 +1,7 @@
 name: Rapikan arsip rilis (sekali pakai)
 
 # Button (owner, 16 Dec 2026): the owner re-uploaded the old TWRP and OrangeFox files as zips to one
-# release (tag "Aw"). This makes one pre-release per version again, like before 7 Nov: tag on the
+# release (tag "Aw"), OrangeFox to another (tag "OFOX"). This makes one pre-release per version again, like before 7 Nov: tag on the
 # commit the image was built from (its /BUILD-INFO.txt), annotated with the changelog, files with the
 # usual names. Every recovery image must carry this repo's attestation; versions that already have a
 # tag are skipped, so it can run again after more zips are uploaded. Remove this file after use.
@@ -9,8 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       sumber:
-        description: 'Tag rilis berisi zip arsip / tag of the release holding the archive zips'
-        default: Aw
+        description: 'Tag rilis berisi zip arsip, pisahkan dengan spasi / tags of the releases holding the archive zips, space separated'
+        default: Aw OFOX
         required: true
       hapus_sumber:
         description: 'Hapus rilis sumber setelah selesai / delete the source release afterwards'
@@ -38,10 +38,10 @@ jobs:
       - name: Unduh dan pilah / Download and sort
         run: |
           mkdir src
-          gh release download "$SRC" -R "$R" -D src
+          for t in $SRC; do gh release download "$t" -R "$R" -D "src/$t"; done
           pip install -q zstandard
           python3 -I .github/scripts/arsip_rilis.py src work plan | tee plan.txt
-          { echo "## Arsip dari rilis \`$SRC\`"; echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Arsip dari rilis: $SRC"; echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Terbitkan per versi / Publish each version
         run: |
@@ -86,4 +86,4 @@ jobs:
 
       - name: Hapus sumber / Delete source
         if: inputs.hapus_sumber
-        run: gh release delete "$SRC" -R "$R" --yes --cleanup-tag
+        run: for t in $SRC; do gh release delete "$t" -R "$R" --yes --cleanup-tag; done
