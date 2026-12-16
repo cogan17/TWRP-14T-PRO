@@ -1,9 +1,11 @@
 name: Rapikan arsip rilis (sekali pakai)
 
 # Button (owner, 16 Dec 2026): the owner re-uploaded the old TWRP and OrangeFox files as zips to one
-# release (tag "Aw"), OrangeFox to another (tag "OFOX"). This makes one pre-release per version again, like before 7 Nov: tag on the
-# commit the image was built from (its /BUILD-INFO.txt), annotated with the changelog, files with the
-# usual names. Every recovery image must carry this repo's attestation; versions that already have a
+# release (tag "Aw"), OrangeFox to another (tag "OFOX"). This makes one pre-release per version again, like before 7 Nov:
+# annotated tag with the changelog, files with the usual names. The tag sits on this workflow's commit:
+# GITHUB_TOKEN may not create a ref on an old commit whose .github/workflows differ (403 "Resource not
+# accessible by integration", run 49683463664), so the build commit from /BUILD-INFO.txt is linked in
+# the tag message and the notes instead. Every recovery image must carry this repo's attestation; versions that already have a
 # tag are skipped, so it can run again after more zips are uploaded. Remove this file after use.
 on:
   workflow_dispatch:
@@ -56,14 +58,16 @@ jobs:
             full=$(gh api "repos/$R/commits/$commit" --jq .sha)
             cl=CHANGELOG; title="$ver · $fw"
             [ "$pr" = OrangeFox ] && { cl=CHANGELOG-orangefox; title="OrangeFox $ver · $fw"; }
-            CL=$cl .github/scripts/tag_message.sh "$ver" "$fw" > msg.txt
-            obj=$(gh api "repos/$R/git/tags" -f tag="$ver" -F message=@msg.txt -f object="$full" -f type=commit \
+            { CL=$cl .github/scripts/tag_message.sh "$ver" "$fw"
+              printf '\nArsip: dibangun dari commit %s (%s) / archive: built from commit %s\n' "$full" "$date" "$full"; } > msg.txt
+            obj=$(gh api "repos/$R/git/tags" -f tag="$ver" -F message=@msg.txt -f object="$GITHUB_SHA" -f type=commit \
                   -f 'tagger[name]=Cogan' -f 'tagger[email]=79615344+cogan17@users.noreply.github.com' --jq .sha)
             gh api "repos/$R/git/refs" -f ref="refs/tags/$ver" -f sha="$obj" >/dev/null
             files=$(cd "$d" && ls | paste -sd, | sed 's/,/, /g')
             {
               echo "🗄️ **Arsip** · diunggah ulang 16 Des 2026 dari arsip owner / re-uploaded 16 Dec 2026 from the owner's archive."
-              echo "Dibangun dari commit \`${full:0:7}\` ($date) · file: $files."
+              echo "Dibangun dari commit [\`${full:0:7}\`]($GITHUB_SERVER_URL/$R/tree/$full) ($date). Tag arsip ini ada di commit tombol, jadi *Source code* di bawah bukan sumber build-nya. / Built from that commit; this archive tag sits on the button's commit, so *Source code* below is not the build source."
+              echo "File: $files."
               ls "$d"/PAKET-* >/dev/null 2>&1 ||
                 echo "Paket zip versi ini tidak tersimpan; pasang image lewat **Install Image → vendor_boot** atau Kernel Flasher. / The package zip of this version was not kept; install the image with **Install Image → vendor_boot** or Kernel Flasher."
               echo
