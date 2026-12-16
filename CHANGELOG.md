@@ -2,7 +2,18 @@
 
 [← Kembali ke README](README.md) · <img src="https://flagcdn.com/24x18/gb.png" width="22" alt=""> [English](CHANGELOG.en.md)
 
-Versi teratas = versi terbaru. Semua paket dibagikan lewat [Telegram](https://t.me/coganTWRP); GitHub hanya untuk pengumuman.
+Versi teratas = versi terbaru. Paket tiap versi ada di [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) dan juga dibagikan lewat [Telegram](https://t.me/coganTWRP).
+
+## v2.2 — 16 Des 2026
+
+### ✨ Baru
+- **Konfirmasi versi HyperOS sebelum menulis.** `1-PASANG-TWRP.bat`, `2-KEMBALIKAN-STOK.bat` dan `5-UPDATE-LEWAT-TWRP.bat` menampilkan versi HyperOS paket dan baru menulis setelah kamu mengetik **Y**. HP di FASTBOOT atau recovery tidak bisa memberi tahu versinya sendiri, dan versi lain atau custom ROM bisa bootloop. Zip yang di-flash di TWRP juga menampilkan versinya.
+- Layar TWRP yang masih berbahasa Inggris (pemulihan saat PIN atau pola aktif, snapshot, perangkat super) kini berbahasa Indonesia.
+
+### 🔧 Perbaikan
+- Kalau HP tidak bisa dinyalakan ulang otomatis setelah TWRP atau stok tertulis, BAT kini memberi tahu bahwa pemasangan sudah berhasil dan cara menyalakan HP, tanpa menyarankan memasang ulang.
+- **Pemeriksaan sebelum rilis diperketat** (hasil audit 16 Des 2026): modul kernel, `bootconfig`, pustaka recovery dan sisa penanda di paket kini benar-benar menghentikan rilis bila ada yang salah, dan paket selalu dibuat dari commit yang dibangun. Tidak ada bukti rilis sebelumnya rusak; yang diperbaiki adalah pemeriksaannya.
+- Untuk HyperOS OS3.0.302.0.WNNIDXM.
 
 ## v2.1 — 13 Nov 2026
 

@@ -2,7 +2,19 @@
 
 [← OrangeFox guide](docs/orangefox/README.en.md) · <img src="https://flagcdn.com/24x18/id.png" width="22" alt=""> [Bahasa Indonesia](CHANGELOG-orangefox.md)
 
-The top version = the latest one. All packages are shared on [Telegram](https://t.me/coganTWRP); GitHub is for announcements only. TWRP release notes: [CHANGELOG.en.md](CHANGELOG.en.md).
+The top version = the latest one. Every version's package is on [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) (tags `ofox-…`) and is also shared on [Telegram](https://t.me/coganTWRP). TWRP release notes: [CHANGELOG.en.md](CHANGELOG.en.md).
+
+## ofox-v1.7 — 16 Dec 2026
+
+### ✨ What's new
+- **HyperOS version check before writing.** `1-PASANG-ORANGEFOX.bat`, `2-KEMBALIKAN-STOK.bat` and `3-KEMBALI-KE-TWRP.bat` show the package's HyperOS version and only write after you type **Y**. The flashed zip shows the version too.
+- `3-KEMBALI-KE-TWRP.bat` installs TWRP **v2.2**, taken straight from the TWRP release: its version and hash are matched against that release.
+
+### 🔧 What's fixed
+- `BACA-SAYA.txt`: after installing, choose **Reboot > System**, not Recovery. A recovery with a problem can keep coming back when opened with Reboot > Recovery; enter OrangeFox from a powered-off phone with Power + Volume Up.
+- If the phone can't restart by itself after OrangeFox or stock was written, the BAT now says the install worked and how to start the phone.
+- **Stricter checks before a release** (audit of 16 Dec 2026), the same as TWRP v2.2.
+- For HyperOS OS3.0.302.0.WNNIDXM.
 
 ## ofox-v1.6 — 14 Nov 2026
 

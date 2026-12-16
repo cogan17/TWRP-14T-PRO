@@ -2,7 +2,19 @@
 
 [← Panduan OrangeFox](docs/orangefox/README.md) · <img src="https://flagcdn.com/24x18/gb.png" width="22" alt=""> [English](CHANGELOG-orangefox.en.md)
 
-Versi teratas = versi terbaru. Semua paket dibagikan lewat [Telegram](https://t.me/coganTWRP); GitHub hanya untuk pengumuman. Catatan rilis TWRP: [CHANGELOG.md](CHANGELOG.md).
+Versi teratas = versi terbaru. Paket tiap versi ada di [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) (tag `ofox-…`) dan juga dibagikan lewat [Telegram](https://t.me/coganTWRP). Catatan rilis TWRP: [CHANGELOG.md](CHANGELOG.md).
+
+## ofox-v1.7 — 16 Des 2026
+
+### ✨ Baru
+- **Konfirmasi versi HyperOS sebelum menulis.** `1-PASANG-ORANGEFOX.bat`, `2-KEMBALIKAN-STOK.bat` dan `3-KEMBALI-KE-TWRP.bat` menampilkan versi HyperOS paket dan baru menulis setelah kamu mengetik **Y**. Zip yang di-flash juga menampilkan versinya.
+- `3-KEMBALI-KE-TWRP.bat` memasang TWRP **v2.2**, diambil langsung dari rilis TWRP: nomor versi dan hash-nya dicocokkan dengan rilis itu.
+
+### 🔧 Perbaikan
+- `BACA-SAYA.txt`: setelah memasang, pilih **Reboot > System**, bukan Recovery. Recovery yang bermasalah bisa terus terulang kalau dibuka lewat Reboot > Recovery; masuk OrangeFox dari HP mati dengan Power + Volume Atas.
+- Kalau HP tidak bisa dinyalakan ulang otomatis setelah OrangeFox atau stok tertulis, BAT kini memberi tahu bahwa pemasangan sudah berhasil dan cara menyalakan HP.
+- **Pemeriksaan sebelum rilis diperketat** (hasil audit 16 Des 2026), sama seperti TWRP v2.2.
+- Untuk HyperOS OS3.0.302.0.WNNIDXM.
 
 ## ofox-v1.6 — 14 Nov 2026
 

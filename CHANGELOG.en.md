@@ -2,7 +2,18 @@
 
 [← Back to README](README.en.md) · <img src="https://flagcdn.com/24x18/id.png" width="22" alt=""> [Bahasa Indonesia](CHANGELOG.md)
 
-The top version = the latest one. All packages are shared on [Telegram](https://t.me/coganTWRP); GitHub is for announcements only.
+The top version = the latest one. Every version's package is on [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) and is also shared on [Telegram](https://t.me/coganTWRP).
+
+## v2.2 — 16 Dec 2026
+
+### ✨ What's new
+- **HyperOS version check before writing.** `1-PASANG-TWRP.bat`, `2-KEMBALIKAN-STOK.bat` and `5-UPDATE-LEWAT-TWRP.bat` show the package's HyperOS version and only write after you type **Y**. A phone in FASTBOOT or recovery can't report its own version, and another version or a custom ROM can bootloop. The zip flashed in TWRP shows the version too.
+- TWRP screens that were still in English (restoring with a PIN or pattern enabled, snapshots, super devices) are now in Indonesian.
+
+### 🔧 What's fixed
+- If the phone can't restart by itself after TWRP or stock was written, the BAT now says the install worked and how to start the phone, instead of suggesting a reinstall.
+- **Stricter checks before a release** (audit of 16 Dec 2026): kernel modules, `bootconfig`, recovery libraries and leftover placeholders in the package now really stop a release when something is wrong, and the package is always made from the commit that was built. There's no evidence an earlier release was broken; the checks themselves were fixed.
+- For HyperOS OS3.0.302.0.WNNIDXM.
 
 ## v2.1 — 13 Nov 2026
 
