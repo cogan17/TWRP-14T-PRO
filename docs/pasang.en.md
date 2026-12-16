@@ -25,7 +25,7 @@ Install TWRP on the Xiaomi 14T Pro (rothko) with **platform-tools** and the read
 2. Turn the phone off. Hold **Power + Volume Down** until **FASTBOOT** appears.
 3. Connect the phone to the PC with the cable.
 4. Open the `platform-tools` folder and double-click **`1-PASANG-TWRP.bat`** (*install TWRP*).
-5. Follow the on-screen instructions. Wait for **BERHASIL** (*success*) — the phone boots into Android by itself.
+5. Follow the on-screen instructions. The script shows the package's HyperOS version; if it matches *Settings → About phone*, type **Y** and press Enter. Wait for **BERHASIL** (*success*) — the phone boots into Android by itself.
 
 > ✅ If you see `HP terdeteksi: rothko` (*phone detected*) and then `BERHASIL`, the install worked.
 

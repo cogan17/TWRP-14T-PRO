@@ -748,5 +748,30 @@
 		<string name="rothko_rs_warn3">Mau hapus? Ketuk tombol Hapus Cadangan</string>
 		<string name="rothko_del_warn1">Geser = HAPUS backup ini saja</string>
 		<string name="rothko_del_warn2">Data di HP tidak ikut berubah</string>
+		<!-- rothko: teks layar TWRP yang belum punya terjemahan (audit 16 Des 2026) -->
+		<string name="auto_reflashtwrp_chk">Flash ulang TWRP otomatis setelah flash ROM</string>
+		<string name="continue_restore_encrypted">Lanjutkan pemulihan?</string>
+		<string name="include_logcat">Sertakan Logcat</string>
+		<string name="merge_snapshots_confirm">Gabungkan snapshot?</string>
+		<string name="merges_snapshots">Gabungkan Snapshot</string>
+		<string name="merging_snapshots">Menggabungkan snapshot...</string>
+		<string name="merging_snapshots_complete">Snapshot sudah digabungkan</string>
+		<string name="reflash_twrp">Flash TWRP Saat Ini</string>
+		<string name="reflash_twrp_complete">Selesai mem-flash TWRP</string>
+		<string name="reflash_twrp_confirm">Flash TWRP saat ini?</string>
+		<string name="reflashing_twrp">Mem-flash TWRP...</string>
+		<string name="restore_pattern">Pulihkan saat pola aktif?</string>
+		<string name="restore_pin">Pulihkan saat PIN aktif?</string>
+		<string name="restore_pin_password">Pulihkan saat PIN/sandi aktif?</string>
+		<string name="restore_with_pattern1">Pola sedang aktif</string>
+		<string name="restore_with_pattern2">Pola sebaiknya dimatikan sebelum pemulihan</string>
+		<string name="restore_with_pin1">PIN sedang aktif</string>
+		<string name="restore_with_pin2">PIN sebaiknya dimatikan sebelum pemulihan</string>
+		<string name="restore_with_pin_password1">PIN/sandi sedang aktif</string>
+		<string name="restore_with_pin_password2">PIN/sandi sebaiknya dimatikan sebelum pemulihan</string>
+		<string name="unmap_super_devices">Lepas Pemetaan Perangkat Super</string>
+		<string name="unmap_super_devices_complete">Pemetaan semua perangkat super sudah dilepas</string>
+		<string name="unmap_super_devices_confirm">Lepas pemetaan semua perangkat super?</string>
+		<string name="unmapping_super_devices">Melepas pemetaan perangkat super...</string>
 	</resources>
 </language>
