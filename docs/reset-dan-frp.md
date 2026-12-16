@@ -53,7 +53,7 @@ FRP hilang secara resmi saat HP melewati **layar penyiapan awal** dan kamu **mas
 2. Pakai ROM **fastboot** resmi dengan **versi yang sama** seperti di HP (mis. `OS3.0.302.0.WNNIDXM`) — setiap image TWRP/OrangeFox dibuat untuk satu versi, yang tertulis di nama filenya.
 3. Di Mi Flash pilih **`clean all`**. ⛔ **Jangan `clean all and lock`** — bootloader terkunci lagi dan TWRP tidak bisa dipasang sampai unlock ulang.
 4. Di layar penyiapan awal, **masuk akun Google-mu sendiri** (yang terakhir dipakai di HP ini). Jangan dilewati.
-5. HP sekarang stok total: TWRP, kernel dan root hilang. Pasang lagi TWRP lewat `1-PASANG-TWRP.bat` dari paket di [Telegram](https://t.me/coganTWRP), lalu kernel dan root seperti biasa.
+5. HP sekarang stok total: TWRP, kernel dan root hilang. Pasang lagi TWRP lewat `1-PASANG-TWRP.bat` dari paket di [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) atau [Telegram](https://t.me/coganTWRP), lalu kernel dan root seperti biasa.
 
 ## Yang tidak berhasil
 

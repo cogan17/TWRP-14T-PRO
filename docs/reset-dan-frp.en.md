@@ -53,7 +53,7 @@ FRP is cleared officially when the phone goes through the **setup screens** and 
 2. Use the official **fastboot** ROM of the **same version** as on the phone (e.g. `OS3.0.302.0.WNNIDXM`) — each TWRP/OrangeFox image is built for one version, named in its file name.
 3. In Mi Flash pick **`clean all`**. ⛔ **Not `clean all and lock`** — that relocks the bootloader and TWRP can't be installed until you unlock again.
 4. On the setup screens, **sign in with your own Google account** (the one last used on this phone). Don't skip it.
-5. The phone is now fully stock: TWRP, kernel and root are gone. Reinstall TWRP with `1-PASANG-TWRP.bat` from the package on [Telegram](https://t.me/coganTWRP), then your kernel and root as usual.
+5. The phone is now fully stock: TWRP, kernel and root are gone. Reinstall TWRP with `1-PASANG-TWRP.bat` from the package on [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) or [Telegram](https://t.me/coganTWRP), then your kernel and root as usual.
 
 ## What doesn't work
 
