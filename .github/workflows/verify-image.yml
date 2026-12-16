@@ -36,7 +36,7 @@ permissions:
 
 env:
   TWRP_RUN: ${{ github.event.workflow_run.id || inputs.twrp_run_id }}
-  # OrangeFox (branch orangefox) goes through the same split and gate, but is not released yet
+  # OrangeFox (branch orangefox) goes through the same split, gate and release
   VARIANT: ${{ (github.event.workflow_run.name == 'Build OrangeFox (rothko)' || inputs.variant == 'ofox') && 'ofox' || 'twrp' }}
 
 jobs:
@@ -51,7 +51,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: repo
-          ref: ${{ env.VARIANT == 'ofox' && (github.event.workflow_run.head_sha || 'orangefox') || '' }}
+          # after a build: the commit that was built (both variants), so binary, overlay, labels and tag agree
+          ref: ${{ github.event.workflow_run.head_sha || (env.VARIANT == 'ofox' && 'orangefox' || '') }}
 
       # firmware the device tree was extracted from (written by "Extract stock blobs")
       - name: Load firmware info
@@ -104,6 +105,12 @@ jobs:
           git -C repo fetch -q --depth=1 origin "$b"
           c=$(git -C repo diff --no-renames --summary "$b" HEAD -- recovery/root | grep -E '^ (delete mode|mode change)' || true)
           [ -z "$c" ] || { echo "::error title=Full build needed::recovery/root changed since build ${b:0:7} in a way the overlay cannot apply:$(echo "$c" | tr '\n' ';')"; exit 1; }
+          # the artifact is what the build compiled at $b; this job only adds what it takes from the checkout
+          # itself (recovery/root, prebuilt/dtb, release/ templates) and the notes. Anything else that changed
+          # since (BoardConfig.mk, patches, bootctrl, init, firmware.env, the source lock, ...) is not in the
+          # image: build again instead.
+          x=$(git -C repo diff --no-renames --name-only "$b" HEAD | grep -vE '^(recovery/root/|prebuilt/dtb$|release/|docs/|arsip/|\.github/(workflows|scripts)/|[^/]+\.md$|\.gitignore$)' || true)
+          [ -z "$x" ] || { echo "::error title=Full build needed::build ${b:0:7} predates changes to what it compiles:$(echo "$x" | tr '\n' ';')"; exit 1; }
           sudo apt-get -o Acquire::Retries=3 install -y lz4 zstd cpio >/dev/null
           git clone -q --depth 1 https://android.googlesource.com/platform/system/tools/mkbootimg ~/mkbootimg
           git clone -q --depth 1 https://android.googlesource.com/platform/external/avb ~/avb
@@ -123,6 +130,7 @@ jobs:
           $([ "$VARIANT" = ofox ] && echo OrangeFox || echo TWRP) Xiaomi 14T Pro (rothko) $BUILD_VER - firmware $VERSION
           Asli dari   : https://github.com/cogan17/TWRP-14T-PRO (maintainer: cogan17)
           Dibangun di : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY @ $(git -C repo rev-parse --short HEAD)
+          Build dasar : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY @ ${b:0:7}
           Build       : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$TWRP_RUN
           Tanggal     : $(date -u '+%Y-%m-%d %H:%M UTC')
           Cek keaslian: gh attestation verify <file> --repo cogan17/TWRP-14T-PRO
@@ -237,16 +245,22 @@ jobs:
           # normal Android boots with this header too: androidboot.selinux=permissive here leaked into ro.boot.selinux (fixed 9 Nov 2026)
           cl() { grep -m1 'vendor command line args' $1.txt; }
           check "vendor cmdline identical to stock: $(cl stock)" '[ -n "$(cl stock)" ] && [ "$(cl twrp)" = "$(cl stock)" ]'
-          check "vendor bootconfig identical to stock" '[ "$(cat u-twrp/bootconfig 2>/dev/null)" = "$(cat u-stock/bootconfig 2>/dev/null)" ]'
+          # byte for byte ($(cat) dropped a trailing newline and hid a missing file); both absent = no section in either
+          bc() { [ ! -e u-twrp/bootconfig ] && [ ! -e u-stock/bootconfig ] || { [ -f u-twrp/bootconfig ] && [ -f u-stock/bootconfig ] && cmp -s u-twrp/bootconfig u-stock/bootconfig; }; }
+          check "vendor bootconfig identical to stock" bc
           check "TWRP UI in recovery fragment (twres/, system/bin/recovery)" '[ -d frag-twrp-vendor_ramdisk01/twres ] && [ -e frag-twrp-vendor_ramdisk01/system/bin/recovery ]'
           check "twrp.flags present" '[ -f r-twrp/system/etc/twrp.flags ]'
           check "dependency checker self-test" 'python3 -I repo/.github/scripts/recovery_deps_test.py'
           check "every program in TWRP finds its libraries and linker" 'o=$(python3 repo/.github/scripts/recovery_deps.py r-twrp) && [ -z "$o" ]'
           # Android's normal boot reads these from the platform fragment, so they must equal stock
           check "first-stage fstab matches stock" 'cmp -s frag-twrp-vendor_ramdisk00/first_stage_ramdisk/fstab.mt6989 frag-stock-vendor_ramdisk00/first_stage_ramdisk/fstab.mt6989'
-          d=$(diff -rq frag-twrp-vendor_ramdisk00/lib/modules frag-stock-vendor_ramdisk00/lib/modules || true)
-          check "lib/modules identical to stock ($(ls r-stock/lib/modules | wc -l) files)" '[ -z "$d" ]'
-          [ -z "$d" ] || echo "::warning title=modules diff::$(echo "$d" | head -20 | tr '\n' ';')"
+          # diff's own status: 1 = different, 2 = could not compare (a missing folder used to pass as identical)
+          mt=frag-twrp-vendor_ramdisk00/lib/modules; ms=frag-stock-vendor_ramdisk00/lib/modules
+          nm=$(find "$ms" -type f 2>/dev/null | wc -l)
+          if [ -d "$mt" ] && [ "$nm" -gt 0 ]; then d=$(diff -rq "$mt" "$ms" 2>&1) && ds=0 || ds=$?
+          else d="lib/modules: twrp $([ -d "$mt" ] && echo ada || echo hilang), stok $nm file"; ds=2; fi
+          check "lib/modules identical to stock ($nm files)" '[ "$ds" = 0 ]'
+          [ "$ds" = 0 ] || echo "::warning title=modules diff::$(echo "$d" | head -20 | tr '\n' ';')"
           exit $bad
 
       - name: OrangeFox package
@@ -254,14 +268,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # every text file of the package, once all are written: no @NAME@ may be left. grep status 1 = clean;
+          # 0 = found, 2 = scan failed. (A "! grep" line never stopped the step: bash -e ignores negated commands.)
+          leftover() { local o s=0; o=$(grep -rlE '@[A-Z0-9_]+@' "$1" --include='*.bat' --include='*.txt' --include='*.html' --include='*.sh' --include=update-binary --include=updater-script) || s=$?
+            [ "$s" = 1 ] || { echo "::error title=Template::placeholder left or scan failed (grep $s): $(echo $o)"; return 1; }; }
           o=OrangeFox-rothko-$VERSION.img; t=TWRP-rothko-$VERSION.img; s=STOK-vendor_boot-$VERSION.img
           mkdir ofox && cp twrp/vendor_boot.img ofox/$o && cp stock/vendor_boot.img ofox/$s
-          # the way back to TWRP: newest TWRP package for this firmware (Verify artifact; the release of that version holds the same package)
-          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=PAKET-TWRP-rothko-$VERSION&per_page=10" --jq '[.artifacts[] | select(.expired | not)][0].id // empty')
-          [ -n "$id" ] || { echo "::error title=TWRP belum ada::no unexpired PAKET-TWRP-rothko-$VERSION artifact: run Verify for TWRP on this firmware first"; exit 1; }
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > twrp-paket.zip && unzip -q -j twrp-paket.zip "*$t" -d ofox && [ -s "ofox/$t" ]
-          # shortcut: the label is the newest '## vX.Y' in CHANGELOG.md, assumed to be what that artifact was built as
-          rel=$(grep -m1 -oE '^## v[0-9]+(\.[0-9]+)*' repo/CHANGELOG.md | cut -c4-)
+          # the way back to TWRP: the newest published TWRP release with an image for this firmware; its tag
+          # is the label, and the download must match that release's digest (a test artifact can't slip in)
+          rel=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[] | select(.draft | not) | select(.tag_name | test(\"^v[0-9]\")) | select(any(.assets[]; .name == \"$t\"))][0].tag_name // empty")
+          [ -n "$rel" ] || { echo "::error title=TWRP belum dirilis::no TWRP release with $t: run Verify for TWRP on this firmware first"; exit 1; }
+          gh release download "$rel" -R "$GITHUB_REPOSITORY" -p "$t" -D ofox
+          want=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$rel" --jq ".assets[] | select(.name == \"$t\") | .digest")
+          [ "sha256:$(sha256sum "ofox/$t" | cut -d' ' -f1)" = "$want" ] || { echo "::error title=TWRP image::$t from $rel does not match its release digest ($want)"; exit 1; }
           sum() { sha256sum "ofox/$1" | cut -d' ' -f1; }
           os=$(sum $o); ts=$(sum $t); ss=$(sum $s)
           # the TWRP package files, filled in for one image; "TWRP" in their text becomes OrangeFox
@@ -280,7 +299,6 @@ jobs:
           sed -e "s/@VERSION@/$VERSION/g" -e "s/@OFOX_VER@/$BUILD_VER/g" -e "s/@TWRP_VER@/$rel/g" \
               -e "s/@TWRP_IMG@/$t/g" -e "s/@STOCK_IMG@/$s/g" -e "$crlf" \
               repo/release/orangefox/PANDUAN-ORANGEFOX.html > ofox/PANDUAN-ORANGEFOX.html
-          ! grep -rl '@[A-Z0-9_]*@' ofox --include='*.bat' --include='*.sh' --include='*.html' --include='update*'
           cat > ofox/BACA-SAYA.txt <<EOF
           OrangeFox $BUILD_VER untuk Xiaomi 14T Pro (rothko) - firmware $VERSION
           Data di HP tidak dihapus oleh paket ini. Panduan lengkap:
@@ -302,7 +320,9 @@ jobs:
             Lewat OrangeFox (update): Berkas > ketuk zip ini > Pasang Zip.
             Lewat PC   : ekstrak ke folder platform-tools, HP di FASTBOOT
                          (Power + Volume Bawah), klik dua kali 1-PASANG-ORANGEFOX.bat.
-            Lalu Reboot > Recovery.
+            Lalu Reboot > System (bukan Recovery: recovery yang bermasalah
+            akan terus terulang). Masuk OrangeFox dari HP mati:
+            tahan Power + Volume Atas.
 
           KEMBALI
             Ke TWRP : HP di FASTBOOT, klik dua kali 3-KEMBALI-KE-TWRP.bat.
@@ -319,6 +339,7 @@ jobs:
             $ss  $s
           EOF
           sed -i 's/$/\r/' ofox/BACA-SAYA.txt
+          leftover ofox
           command -v zip >/dev/null 2>&1 || { sudo apt-get update -q && sudo apt-get install -y -q zip; }
           (cd ofox && zip -qr "../PAKET-OrangeFox-rothko-$VERSION.zip" .)
           echo "::notice title=OrangeFox $BUILD_VER::$o sha256 $os; TWRP $rel $ts"
@@ -362,6 +383,10 @@ jobs:
       - name: Package for end users
         if: env.VARIANT == 'twrp'
         run: |
+          # every text file of the package, once all are written: no @NAME@ may be left. grep status 1 = clean;
+          # 0 = found, 2 = scan failed. (A "! grep" line never stopped the step: bash -e ignores negated commands.)
+          leftover() { local o s=0; o=$(grep -rlE '@[A-Z0-9_]+@' "$1" --include='*.bat' --include='*.txt' --include='*.html' --include='*.sh' --include=update-binary --include=updater-script) || s=$?
+            [ "$s" = 1 ] || { echo "::error title=Template::placeholder left or scan failed (grep $s): $(echo $o)"; return 1; }; }
           t=TWRP-rothko-$VERSION.img; s=STOK-vendor_boot-$VERSION.img
           mkdir dist
           cp twrp/vendor_boot.img dist/$t
@@ -377,7 +402,7 @@ jobs:
           # makes the package zip flashable in TWRP (Install); runs on the phone, so LF
           a=META-INF/com/google/android; mkdir -p dist/$a
           for f in update-binary updater-script; do fill "repo/release/$a/$f" > "dist/$a/$f"; done
-          ! grep -l '@[A-Z0-9_]*@' dist/*.bat dist/*.txt dist/*.sh dist/$a/*
+          leftover dist
           command -v zip >/dev/null 2>&1 || { sudo apt-get update -q && sudo apt-get install -y -q zip; }
           (cd dist && zip -qr "../PAKET-TWRP-rothko-$VERSION.zip" .)
           echo "::notice title=Paket siap::$t sha256 $ts; $s sha256 $ss"

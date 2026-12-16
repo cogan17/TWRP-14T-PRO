@@ -10,7 +10,7 @@ Want to remove TWRP and go back to the original? **No data is erased.** This is 
 
 1. Enter **FASTBOOT** mode: from a powered-off phone, hold **Power + Volume Down**.
 2. Plug the cable into the PC.
-3. Run **`2-KEMBALIKAN-STOK.bat`** (*restore stock*).
+3. Run **`2-KEMBALIKAN-STOK.bat`** (*restore stock*). If the HyperOS version it shows matches your phone, type **Y** and press Enter.
 4. Wait for **BERHASIL** (*success*) — the phone restarts into normal HyperOS.
 
 The script checks the stock file (SHA256) before writing, so it's safe.

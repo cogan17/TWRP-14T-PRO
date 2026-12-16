@@ -14,6 +14,8 @@ echo.
 echo  Untuk HP yang SUDAH punya TWRP. Tidak perlu mode FASTBOOT.
 echo  Data di HP TIDAK dihapus.
 echo.
+call :cek_versi
+if errorlevel 1 goto gagal
 call :siapkan
 if errorlevel 1 goto gagal
 echo  Langkah:
@@ -55,6 +57,25 @@ echo   2. Di TWRP buka Advanced - File Manager, lihat file /BUILD-INFO.txt
 echo      yang berisi tanggal build TWRP baru.
 rem Normal boot, not "reboot recovery": that writes boot-recovery to misc, so a TWRP that crashes would bootloop
 call adb reboot >nul 2>&1
+if errorlevel 1 goto reboot_gagal
+echo.
+pause
+exit /b 0
+
+:cek_versi
+rem the phone cannot tell its HyperOS version in FASTBOOT or recovery, so the owner confirms it
+echo  Paket ini HANYA untuk HyperOS @VERSION@ (ROM stok).
+echo  Cek di HP: Setelan - Tentang ponsel. Versi lain atau custom ROM bisa bootloop.
+set "OK="
+set /p "OK= Versi HyperOS di HP sama persis? Ketik Y lalu Enter: "
+echo.
+if /i "%OK%"=="Y" exit /b 0
+exit /b 1
+
+:reboot_gagal
+echo.
+echo  [i] TWRP baru sudah terpasang, tapi HP tidak bisa dinyalakan ulang otomatis.
+echo      Tidak perlu memasang ulang. Di TWRP pilih Reboot lalu System.
 echo.
 pause
 exit /b 0

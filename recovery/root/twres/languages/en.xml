@@ -1186,7 +1186,6 @@
 		<string name="img_select_type">Select Image Type</string>
 		<string name="repack_overwrite_warning">If device was previously rooted, then root has been overwritten and will need to be reinstalled.</string>		
 
-		<string name="repack_backup_first">Back up existing image first</string>
 
 		<string name="unpack_error">Error unpacking image.</string>
 		<string name="repack_error">Error repacking image.</string>
@@ -1226,7 +1225,6 @@
 
 		<string name="restore_system_context">Unable to get default context for {1} -- Android may not boot.</string>
 		
-		<string name="batch_progress">Progress</string>
 		<string name="recovery_busy">Recovery is busy</string>
 		<string name="status_delimeter">Status bar delimiter</string>
 		<string name="status_delimeter_shadow">Shadow</string>

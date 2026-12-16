@@ -11,7 +11,10 @@ usage: recovery_deps.py <ramdisk root> [<library dir or soong .intermediates>...
 Missing NEEDED libraries are copied into <root>/system/lib64 from the given dirs
 (directly in a dir, or in an arm64 shared-variant dir under .intermediates); a
 missing interpreter becomes a symlink to the /system/bin linker of the same name.
-Every change is printed. Exits 1 if something cannot be resolved.
+Every change is printed. Exits 1 if something cannot be resolved, or if a library or
+interpreter it finds is not a regular 64-bit ELF for the same machine (an empty file or a
+directory named like a library is not loadable). Exits 2 if <root> is missing or holds no
+64-bit ELF at all: an empty tree must not pass as "nothing missing".
 """
 import os
 import re
@@ -24,14 +27,28 @@ VARIANTS = ('android_recovery_arm64_armv8-a_shared', 'android_arm64_armv8-a_shar
 SKIP = ('first_stage_ramdisk', 'lib')  # normal-boot files and kernel modules
 
 root, sources = sys.argv[1], sys.argv[2:]
+if not os.path.isdir(root):
+    print(f'::error title=No ramdisk::{root} is not a directory', file=sys.stderr)
+    sys.exit(2)
 
 
-def readelf(path, flag, pattern):
-    r = subprocess.run(['readelf', flag, '-W', path], capture_output=True, text=True)
+def readelf(path):
+    """NEEDED libraries and interpreter, from one readelf run."""
+    r = subprocess.run(['readelf', '-dlW', path], capture_output=True, text=True)
     # a readelf failure must not look like "no dependencies" and silently pass the gate
     if r.returncode != 0:
-        sys.exit(f'::error title=Unreadable ELF::readelf {flag} failed on {path}: {r.stderr.strip()}')
-    return re.findall(pattern, r.stdout)
+        sys.exit(f'::error title=Unreadable ELF::readelf -dl failed on {path}: {r.stderr.strip()}')
+    return (re.findall(r'Shared library: \[(.+?)\]', r.stdout),
+            re.findall(r'program interpreter: (.+?)\]', r.stdout))
+
+
+def machine(path):
+    """e_machine of a regular 64-bit little-endian ELF file, else None."""
+    if not os.path.isfile(path):
+        return None
+    with open(path, 'rb') as f:
+        h = f.read(20)
+    return int.from_bytes(h[18:20], 'little') if len(h) == 20 and h[:6] == b'\x7fELF\x02\x01' else None
 
 
 def elfs():
@@ -65,8 +82,8 @@ def rel(p):
 
 
 def present(path):
-    """Does the phone path exist in the ramdisk? Symlinks (also absolute ones and in parent
-    dirs) resolve inside the ramdisk, so a dangling or looping link counts as missing."""
+    """Where the phone path ends up in the ramdisk, or None. Symlinks (also absolute ones and
+    in parent dirs) resolve inside the ramdisk, so a dangling or looping link counts as missing."""
     todo, cur, hops = [x for x in path.split('/') if x], '', 0
     while todo:
         x = todo.pop(0)
@@ -77,7 +94,7 @@ def present(path):
             if os.path.islink(p):
                 hops += 1
                 if hops > 40:
-                    return False
+                    return None
                 t = os.readlink(p)
                 if t.startswith('/'):
                     cur = ''
@@ -85,20 +102,29 @@ def present(path):
             elif os.path.lexists(p):
                 cur += '/' + x
             else:
-                return False
-    return True
+                return None
+    return root + cur
 
 
-libs, unresolved = None, {}
+libs, unresolved, invalid = None, {}, {}
 while True:
-    missing = {}
+    missing, count = {}, 0
     for p in elfs():
-        for n in readelf(p, '-d', r'Shared library: \[(.+?)\]'):
-            if not any(present(f'/{d}/{n}') for d in LIBDIRS):
+        count += 1
+        needed, interps = readelf(p)
+        m = machine(p)
+        for n in needed:
+            hit = next((x for x in (present(f'/{d}/{n}') for d in LIBDIRS) if x), None)
+            if not hit:
                 missing.setdefault(n, rel(p))
-        for interp in readelf(p, '-l', r'program interpreter: (.+?)\]'):
+            elif machine(hit) != m:
+                invalid.setdefault(rel(hit), rel(p))
+        for interp in interps:
             dst = root + interp
-            if present(interp):
+            hit = present(interp)
+            if hit:
+                if machine(hit) != m:
+                    invalid.setdefault(rel(hit), rel(p))
                 continue
             target = '/system/bin/' + os.path.basename(interp)
             if not os.path.lexists(dst) and present(target):
@@ -119,8 +145,14 @@ while True:
             unresolved[n] = by
     if not added:
         break
-    unresolved = {}
+    unresolved, invalid = {}, {}
+
+if count == 0:
+    print(f'::error title=No ELF::no 64-bit ELF under {root} (outside {", ".join(SKIP)})', file=sys.stderr)
+    sys.exit(2)
 
 for n, by in sorted(unresolved.items()):
     print(f'::error title=Missing in recovery::{n} needed by {by}', file=sys.stderr)
-sys.exit(1 if unresolved else 0)
+for n, by in sorted(invalid.items()):
+    print(f'::error title=Not loadable::{n} (used by {by}) is not a regular 64-bit ELF for the same machine', file=sys.stderr)
+sys.exit(1 if unresolved or invalid else 0)

@@ -13,6 +13,8 @@ echo.
 echo  Data di HP TIDAK dihapus. Kalau ada masalah atau HP bootloop,
 echo  jalankan 2-KEMBALIKAN-STOK.bat untuk mengembalikan seperti semula.
 echo.
+call :cek_versi
+if errorlevel 1 goto gagal
 call :siapkan
 if errorlevel 1 goto gagal
 echo  Langkah:
@@ -41,6 +43,26 @@ echo   - Kalau TWRP tidak terbuka, HP akan menyala ulang. Itu aman,
 echo     data tidak hilang. Biarkan HP masuk ke Android.
 rem Normal boot, not "reboot recovery": that writes boot-recovery to misc, so a TWRP that crashes would bootloop
 call fastboot reboot >nul 2>&1
+if errorlevel 1 goto reboot_gagal
+echo.
+pause
+exit /b 0
+
+:cek_versi
+rem the phone cannot tell its HyperOS version in FASTBOOT or recovery, so the owner confirms it
+echo  Paket ini HANYA untuk HyperOS @VERSION@ (ROM stok).
+echo  Cek di HP: Setelan - Tentang ponsel. Versi lain atau custom ROM bisa bootloop.
+set "OK="
+set /p "OK= Versi HyperOS di HP sama persis? Ketik Y lalu Enter: "
+echo.
+if /i "%OK%"=="Y" exit /b 0
+exit /b 1
+
+:reboot_gagal
+echo.
+echo  [i] TWRP sudah terpasang, tapi HP tidak bisa dinyalakan ulang otomatis.
+echo      Tidak perlu memasang ulang. Di layar FASTBOOT tahan tombol Power
+echo      sampai HP menyala ulang.
 echo.
 pause
 exit /b 0

@@ -1183,7 +1183,6 @@
 		<string name="img_select_type">Pilih Jenis Image</string>
 		<string name="repack_overwrite_warning">Jika perangkat sebelumnya di-root, maka root telah ditimpa dan perlu diinstal ulang.</string>		
 
-		<string name="repack_backup_first">Back up image yang ada dahulu</string>
 
 		<string name="unpack_error">Error saat membongkar image.</string>
 		<string name="repack_error">Error saat mengemas image.</string>
@@ -1218,7 +1217,6 @@
 
 		<string name="restore_system_context">Tidak dapat mendapatkan konteks default untuk {1} -- Android mungkin tidak boot.</string>
 		
-		<string name="batch_progress">Kemajuan</string>
 		<string name="recovery_busy">Pemulihan sedang sibuk</string>
 		<string name="status_delimeter">Pembatas bilah status</string>
 		<string name="status_delimeter_shadow">Bayangan</string>
