@@ -13,7 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cogan17/TWRP-14T-PRO/releases"><b>⬇️ Unduh Paket</b></a>
+  <a href="https://github.com/cogan17/TWRP-14T-PRO/releases/tag/v2.1"><b>⬇️ Unduh TWRP</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/cogan17/TWRP-14T-PRO/releases/tag/ofox-v1.6"><b>🦊 Unduh OrangeFox</b></a>
   &nbsp;·&nbsp;
   <a href="docs/pasang.md"><b>📖 Panduan</b></a>
   &nbsp;·&nbsp;
