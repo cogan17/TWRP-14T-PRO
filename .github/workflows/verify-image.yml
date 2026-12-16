@@ -17,14 +17,14 @@ on:
         type: boolean
         default: false
       variant:
-        description: 'twrp, or ofox for an OrangeFox test build (branch orangefox; no release)'
+        description: 'twrp, or ofox for OrangeFox (branch orangefox)'
         type: choice
         options: [twrp, ofox]
         default: twrp
       rilis:
-        description: 'Also publish to GitHub Releases (packages are shared on Telegram; normally off)'
+        description: 'Publish a pre-release on GitHub Releases (on again since 16 Dec 2026; untick for a test build)'
         type: boolean
-        default: false
+        default: true
 
 permissions:
   actions: read
@@ -339,7 +339,7 @@ jobs:
 
       # every orangefox push builds; only a new "## ofox-vX.Y" in CHANGELOG-orangefox.md becomes a release
       - name: Publish OrangeFox pre-release
-        if: env.VARIANT == 'ofox' && github.event_name == 'workflow_dispatch' && inputs.rilis
+        if: env.VARIANT == 'ofox' && (github.event_name == 'workflow_run' || inputs.rilis)
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -398,7 +398,7 @@ jobs:
             dist/TWRP-rothko-${{ env.VERSION }}.img
 
       - name: Publish pre-release
-        if: env.VARIANT == 'twrp' && github.event_name == 'workflow_dispatch' && inputs.rilis
+        if: env.VARIANT == 'twrp' && (github.event_name == 'workflow_run' || inputs.rilis)
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
