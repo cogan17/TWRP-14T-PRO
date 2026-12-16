@@ -210,15 +210,16 @@
   </table>
   <table>
     <tr><th>File image</th><th>Partisi</th></tr>
-    <tr><td><span class="file">OrangeFox-…</span></td><td><b>vendor_boot</b></td></tr>
+    <tr><td><span class="file">OrangeFox-…</span>, <span class="file">TWRP-…</span>, <span class="file">STOK-vendor_boot-…</span></td><td><b>vendor_boot</b></td></tr>
     <tr><td>kernel <span class="file">boot.img</span></td><td>boot</td></tr>
     <tr><td><span class="file">init_boot</span> hasil patch root</td><td>init_boot</td></tr>
   </table>
   <div class="box danger">Jangan pernah menulis recovery ke <b>boot</b> atau <b>init_boot</b>. Di halaman <b>Pasang Image</b>,
   biarkan <b>Flash ke kedua slot</b> mati dan <b>jangan</b> tekan <b>Instal Ramdisk</b>.</div>
-  <div class="box danger"><b>Jangan pasang image TWRP atau STOK lewat Pasang Image.</b> Image TWRP yang ditulis dari sini
-  rusak dan TWRP muter di logo Mi (terbukti di HP, 16 Des 2026). TWRP: pakai zip paket TWRP atau
-  <span class="file">3-KEMBALI-KE-TWRP.bat</span>; stok: <span class="file">2-KEMBALIKAN-STOK.bat</span>.</div>
+  <div class="box warn"><b>Pasang Image tidak memeriksa file.</b> Image yang rusak saat diunduh tetap ditulis, lalu HP
+  muter di logo Mi. Lebih aman pakai zip paket (memeriksa sha256 sebelum menulis). Kalau memakai image, cocokkan dulu
+  sha256-nya dengan halaman rilis: di <b>Terminal</b> OrangeFox <span class="file">sha256sum &lt;file&gt;</span>, atau di PC
+  <span class="file">certutil -hashfile &lt;file&gt; SHA256</span>.</div>
   <p><b>Opsi di Pasang Zip:</b> <b>Tambahkan ke antrian</b> (maks 10 zip) dan <b>Mulai ulang setelah pemasangan selesai</b> ✅.
   <b>Flash Ulang OrangeFox setelah flashing ROM</b>, <b>Suntikkan OrangeFox</b>, <b>Nonaktifkan vbmeta AVB2.0</b>,
   <b>Tambah Magisk</b> ⛔ — kalau muncul, biarkan mati.</p>
@@ -342,13 +343,14 @@
   <p><b>Kembali ke TWRP</b> (@TWRP_VER@ ikut di paket ini):</p>
   <ul>
     <li><b>Lewat PC:</b> HP di FASTBOOT → klik dua kali <span class="file">3-KEMBALI-KE-TWRP.bat</span>.</li>
-    <li><b>Di OrangeFox:</b> <b>Berkas</b> → ketuk zip paket TWRP (<span class="file">PAKET-TWRP-…zip</span>)
-      → <b>Gesek untuk Menginstal</b>. <b>Jangan</b> lewat <span class="file">@TWRP_IMG@</span> → Pasang Image: terbukti bootloop.</li>
+    <li><b>Di OrangeFox:</b> <b>Berkas</b> → ketuk <span class="file">@TWRP_IMG@</span> → <b>Pasang Image</b>
+      → <b>vendor_boot</b> → geser. Atau ketuk zip paket TWRP → <b>Gesek untuk Menginstal</b>.</li>
   </ul>
   <p><b>Kembali ke stok</b> (tanpa recovery kustom, <b>data tidak dihapus</b>):</p>
   <ul>
     <li><b>Lewat PC:</b> HP di FASTBOOT → klik dua kali <span class="file">2-KEMBALIKAN-STOK.bat</span>.</li>
-    <li>Memasang <span class="file">@STOCK_IMG@</span> lewat Pasang Image di OrangeFox belum teruji — pakai PC.</li>
+    <li><b>Di OrangeFox:</b> <b>Berkas</b> → ketuk <span class="file">@STOCK_IMG@</span> → <b>Pasang Image</b>
+      → <b>vendor_boot</b> → geser → <b>Mulai ulang → Sistem</b>.</li>
   </ul>
   <div class="box warn">Wajib <b>vendor_boot</b>, jangan boot / init_boot. File <span class="file">STOK-…</span>
   menghapus recovery kustom — jangan tertukar dengan <span class="file">OrangeFox-…</span> atau <span class="file">TWRP-…</span>.</div>

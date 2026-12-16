@@ -27,7 +27,7 @@ Kalau ada kendala, **jangan menebak** — ambil log dan kirim.
 | APK tidak bisa dipasang setelah reset pabrik | FRP | [Reset & FRP](../reset-dan-frp.md) |
 | Restore Data gagal `extractTarFork() … 255` | Bug TWRP lama | ofox-v1.0 sudah membawa perbaikannya; darurat: [Backup → Restore Data](../backup.md#restore-data) |
 | Ingin kembali ke TWRP | — | [Pasang & Kembali](pasang.md#kembali-ke-twrp) |
-| TWRP muter di logo Mi setelah dipasang dari OrangeFox | Image TWRP dipasang lewat **Pasang Image** → hasil tulisannya rusak (terbukti 16 Des 2026) | FASTBOOT → `3-KEMBALI-KE-TWRP.bat`, atau masuk OrangeFox lalu pasang **zip paket TWRP** |
+| Muter di logo Mi setelah **Pasang Image** | File image rusak saat diunduh; Pasang Image tidak memeriksa file (terjadi 16 Des 2026) | FASTBOOT → `.bat` dari PC, atau unduh ulang dan cek sha256 dulu; zip paket memeriksanya sendiri |
 | `.bat` gagal: `partition does not exist` | Yang terpakai `fastboot` lama dari folder lain, bukan dari platform-tools | Ekstrak paket ke folder **platform-tools terbaru** dan jalankan `.bat` dari sana; tidak ada yang tertulis, aman diulang |
 
 ## Yang paling berguna dikirim
