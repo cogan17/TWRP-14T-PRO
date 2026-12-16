@@ -95,21 +95,40 @@ for p in sorted(files):
     if v['sha'] != h:
         sys.exit(f"::error::two different images claim {meta['version']}: {v['img']} and {p}")
 
-# 3. packages: the version whose image is inside
+# 3. packages: the version whose image is inside. A version kept only as a package (no loose
+#    image) is read from the image in the package; so is a stock image no other file had.
 by_sha = {v['sha']: v for v in versions.values()}
-for p in files:
+for p in sorted(files):
     if not os.path.basename(p).startswith('PAKET-'):
         continue
     z = zipfile.ZipFile(p)
-    hits = [by_sha.get(hashlib.sha256(z.read(n)).hexdigest()) for n in z.namelist()
-            if re.match(r'(TWRP|OrangeFox)-rothko-.*\.img$', os.path.basename(n))]
-    hits = [v for v in hits if v and os.path.basename(p).startswith('PAKET-' + v['product'])]
-    if not hits:
+    owner = None
+    for n in z.namelist():
+        b = os.path.basename(n)
+        if b.startswith('STOK-vendor_boot-') and b.endswith('.img'):
+            fw, data = b[len('STOK-vendor_boot-'):-4], z.read(n)
+            h = hashlib.sha256(data).hexdigest()
+            if fw not in stock:
+                out = os.path.join(work, 'stok-' + b); open(out, 'wb').write(data)
+                stock[fw] = (h, out)
+            elif stock[fw][0] != h:
+                sys.exit(f'::error::{p}: stock image for {fw} differs from the others')
+        if not re.match(r'(TWRP|OrangeFox)-rothko-.*\.img$', b) or not os.path.basename(p).startswith('PAKET-' + b.split('-')[0]):
+            continue
+        data = z.read(n); h = hashlib.sha256(data).hexdigest()
+        v = by_sha.get(h)
+        if not v:
+            meta = parse(build_info(data) or '')
+            if not meta or meta['version'] in versions:
+                continue
+            out = os.path.join(work, hashlib.sha1(p.encode()).hexdigest()[:10] + '-' + b); open(out, 'wb').write(data)
+            v = versions[meta['version']] = by_sha[h] = dict(meta, sha=h, img=out, paket=None)
+        owner = v
+    if not owner:
         unknown.append(p); continue
-    v = hits[0]
-    if v['paket'] and sha(v['paket']) != sha(p):
-        sys.exit(f"::error::two different packages for {v['version']}")
-    v['paket'] = p
+    if owner['paket'] and sha(owner['paket']) != sha(p):
+        sys.exit(f"::error::two different packages for {owner['version']}")
+    owner['paket'] = p
 
 # 4. one folder per version, the usual release names
 os.makedirs(plan, exist_ok=True)
