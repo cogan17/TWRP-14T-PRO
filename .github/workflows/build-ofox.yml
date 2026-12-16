@@ -80,6 +80,10 @@ jobs:
             # fox_16.0 recovery (1 Oct) does not define yet; pin foxcli to the last commit before that
             echo '  <remove-project name="external/foxcli" />'
             echo '  <project name="external/foxcli" path="external/foxcli" remote="OrangeFox" revision="288f5579550ebd0d5e6325c1844a65bd3fb42d8c" />'
+            # the manifest pin does not pin its projects: 45 follow fox_16.0 (and a few other branches),
+            # which moved on and broke the build on 16 Dec 2026; pin them to the ofox-v1.6 source
+            grep -vE '^(#|$)' "$GITHUB_WORKSPACE/device-tree/.github/ofox-pins.txt" |
+              while read -r n r; do echo "  <extend-project name=\"$n\" revision=\"$r\" />"; done
             echo '</manifest>'; } > .repo/local_manifests/rothko-trim.xml
           # upstream manifest changes can break the sync (29 Oct 2026: private libvpx/libwebm repos)
           repo sync -c -j"$(nproc --all)" --no-clone-bundle --no-tags --optimized-fetch --prune 2>&1 | tee /tmp/sync.log ||
