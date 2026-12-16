@@ -1,0 +1,89 @@
+name: Rapikan arsip rilis (sekali pakai)
+
+# Button (owner, 16 Dec 2026): the owner re-uploaded the old TWRP and OrangeFox files as zips to one
+# release (tag "Aw"). This makes one pre-release per version again, like before 7 Nov: tag on the
+# commit the image was built from (its /BUILD-INFO.txt), annotated with the changelog, files with the
+# usual names. Every recovery image must carry this repo's attestation; versions that already have a
+# tag are skipped, so it can run again after more zips are uploaded. Remove this file after use.
+on:
+  workflow_dispatch:
+    inputs:
+      sumber:
+        description: 'Tag rilis berisi zip arsip / tag of the release holding the archive zips'
+        default: Aw
+        required: true
+      hapus_sumber:
+        description: 'Hapus rilis sumber setelah selesai / delete the source release afterwards'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  attestations: read
+
+jobs:
+  rapikan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      SRC: ${{ inputs.sumber }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unduh dan pilah / Download and sort
+        run: |
+          mkdir src
+          gh release download "$SRC" -R "$R" -D src
+          pip install -q zstandard
+          python3 -I .github/scripts/arsip_rilis.py src work plan | tee plan.txt
+          { echo "## Arsip dari rilis \`$SRC\`"; echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Terbitkan per versi / Publish each version
+        run: |
+          while IFS=$'\t' read -r ver pr fw commit date sha; do
+            if gh api "repos/$R/git/ref/tags/$ver" >/dev/null 2>&1; then
+              echo "::notice title=$ver::tag sudah ada, dilewati"; continue
+            fi
+            d=plan/$ver
+            # only images this repo's CI built: the attestation is the proof
+            gh attestation verify "$d/$pr-rothko-$fw.img" --repo "$R" >/dev/null ||
+              { echo "::error title=$ver::image tanpa attestation repo ini, tidak diterbitkan"; exit 1; }
+            full=$(gh api "repos/$R/commits/$commit" --jq .sha)
+            cl=CHANGELOG; title="$ver · $fw"
+            [ "$pr" = OrangeFox ] && { cl=CHANGELOG-orangefox; title="OrangeFox $ver · $fw"; }
+            CL=$cl .github/scripts/tag_message.sh "$ver" "$fw" > msg.txt
+            obj=$(gh api "repos/$R/git/tags" -f tag="$ver" -F message=@msg.txt -f object="$full" -f type=commit \
+                  -f 'tagger[name]=Cogan' -f 'tagger[email]=79615344+cogan17@users.noreply.github.com' --jq .sha)
+            gh api "repos/$R/git/refs" -f ref="refs/tags/$ver" -f sha="$obj" >/dev/null
+            files=$(cd "$d" && ls | paste -sd, | sed 's/,/, /g')
+            {
+              echo "🗄️ **Arsip** · diunggah ulang 16 Des 2026 dari arsip owner / re-uploaded 16 Dec 2026 from the owner's archive."
+              echo "Dibangun dari commit \`${full:0:7}\` ($date) · file: $files."
+              ls "$d"/PAKET-* >/dev/null 2>&1 ||
+                echo "Paket zip versi ini tidak tersimpan; pasang image lewat **Install Image → vendor_boot** atau Kernel Flasher. / The package zip of this version was not kept; install the image with **Install Image → vendor_boot** or Kernel Flasher."
+              echo
+              CL=$cl .github/scripts/release_notes.sh "$ver" "$fw" "$sha" "$R"
+            } > notes.md
+            gh release create "$ver" "$d"/* -R "$R" --verify-tag --prerelease --title "$title" --notes-file notes.md >/dev/null
+            echo "::notice title=$ver::terbit ($files)"
+          done < plan/plan.tsv
+
+      - name: Runbook
+        if: hashFiles('plan/_runbook/*') != ''
+        run: |
+          if gh api "repos/$R/git/ref/tags/runbook" >/dev/null 2>&1; then echo "::notice title=runbook::sudah ada"; exit 0; fi
+          printf 'Runbook maintainer TWRP rothko\n\nDokumen kerja maintainer, diunggah ulang 16 Des 2026.\n' > msg.txt
+          obj=$(gh api "repos/$R/git/tags" -f tag=runbook -F message=@msg.txt -f object="$GITHUB_SHA" -f type=commit \
+                -f 'tagger[name]=Cogan' -f 'tagger[email]=79615344+cogan17@users.noreply.github.com' --jq .sha)
+          gh api "repos/$R/git/refs" -f ref=refs/tags/runbook -f sha="$obj" >/dev/null
+          gh release create runbook plan/_runbook/* -R "$R" --verify-tag --prerelease --title "Runbook maintainer TWRP rothko" \
+            --notes "Dokumen kerja maintainer (bukan paket recovery). / Maintainer's working notes (not a recovery package)."
+
+      - name: Hapus sumber / Delete source
+        if: inputs.hapus_sumber
+        run: gh release delete "$SRC" -R "$R" --yes --cleanup-tag
