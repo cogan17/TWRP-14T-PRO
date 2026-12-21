@@ -5,6 +5,8 @@ on:
   push:
     branches: [orangefox]
     paths-ignore: ['**.md', 'docs/**', 'arsip/**', 'release/**']
+  # button: a change that went in with [skip ci] or only touched ignored paths can still be built
+  workflow_dispatch:
 
 permissions:
   contents: read
