@@ -7,7 +7,7 @@ The top version = the latest one. Every version's package is on [Releases](https
 ## ofox-v1.9 — 21 Dec 2026
 
 ### ✨ What's new
-- **Internal Storage backup:** **New Backup** now lists **Internal Storage** (all of `/sdcard`: Download, DCIM, WhatsApp, `Android/media` and the rest, for the main user). Save it to a **USB OTG drive**; OrangeFox refuses to store it on internal storage itself. Restoring it doesn't delete files already on the phone.
+- **Internal Storage backup:** **New Backup** now lists **Internal Storage** (all of `/sdcard`: Download, DCIM, WhatsApp, `Android/media` and the rest, for the main user). Save it to a **USB OTG drive**; OrangeFox refuses to store it on internal storage itself. Restoring it doesn't delete files already on the phone. ⚠️ **DWYOR:** restoring this backup hasn't been tested on a phone yet; keep a copy of important files on a PC too.
 
 ### 🔧 What's fixed
 - Status bar: the **empty "CPU: °C"** now shows free storage instead. This phone's recovery has no CPU temperature sensor (only battery and charger), so the number never appeared. The **Show CPU temperature** switch is hidden and the lock screen shows only the battery.

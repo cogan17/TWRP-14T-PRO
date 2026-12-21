@@ -31,6 +31,9 @@
 >
 > **IF YOU DON'T LIKE SOMEONE ELSE'S WORK, THERE IS NO NEED TO MOCK IT, LET ALONE INSULT IT. RESPECT EACH OTHER!**
 
+> [!IMPORTANT]
+> **DWYOR — Do With Your Own Risk:** in OrangeFox (from ofox-v1.9), **restoring an Internal Storage backup hasn't been tested on a phone yet**. Restoring it rewrites photos, Download and other files on the phone. If you restore anyway, keep a copy of important files on a PC as well and make sure **Skip wipe when restoring Storage** in the backup settings is on ([OrangeFox User Manual chapter 9](docs/orangefox/buku-manual.en.md#internal-storage-backup-from-ofox-v19)).
+
 > [!WARNING]
 > **Stock HyperOS `OS3.0.302.0.WNNIDXM` (v1.8–v1.9 and ofox-v1.2–v1.3) or `OS3.0.301.0.WNNIDXM` (v1.7 and ofox-v1.1) only.** *Settings → About phone* shows e.g. `3.0.302.0.WNNIDXM`, sometimes with a suffix such as `.C07`. Other versions and **custom ROMs** (e.g. ROMs based on the Vietnamese ROM) are **not supported**.
 >
