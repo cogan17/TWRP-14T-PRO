@@ -20,22 +20,22 @@ echo  (Masuk TWRP langsung dari kondisi bootloop membuat catatan
 echo   boot-gagal-nya masih utuh. Itu yang saya butuhkan.)
 echo.
 pause
-call adb version >nul 2>&1
-if errorlevel 1 goto no_adb
+rem only the adb next to this script, not an old one elsewhere on PATH
+if not exist "adb.exe" goto no_adb
 set "M="
-for /f "skip=1 tokens=1,2" %%a in ('adb devices 2^>nul') do if not "%%b"=="" set "M=%%b"
+for /f "skip=1 tokens=1,2" %%a in ('.\adb.exe devices 2^>nul') do if not "%%b"=="" set "M=%%b"
 if not defined M goto no_hp
 echo  HP terdeteksi, mode: %M%
 if not exist "%OUT%" mkdir "%OUT%"
 if not exist "%OUT%" goto no_folder
 echo  Mengambil log, tunggu sebentar...
 rem Catatan kernel dari boot yang gagal (paling penting)
-call adb pull /sys/fs/pstore "%OUT%\pstore" >nul 2>&1
-call adb pull /sys/fs/pstore/console-ramoops-0 "%OUT%\console-ramoops-0.txt" >nul 2>&1
+call .\adb.exe pull /sys/fs/pstore "%OUT%\pstore" >nul 2>&1
+call .\adb.exe pull /sys/fs/pstore/console-ramoops-0 "%OUT%\console-ramoops-0.txt" >nul 2>&1
 rem Log TWRP yang sedang jalan + info tambahan
-call adb pull /tmp/recovery.log "%OUT%\recovery.log" >nul 2>&1
-call adb shell dmesg > "%OUT%\dmesg-twrp.txt" 2>&1
-call adb shell getprop > "%OUT%\getprop.txt" 2>&1
+call .\adb.exe pull /tmp/recovery.log "%OUT%\recovery.log" >nul 2>&1
+call .\adb.exe shell dmesg > "%OUT%\dmesg-twrp.txt" 2>&1
+call .\adb.exe shell getprop > "%OUT%\getprop.txt" 2>&1
 rem Apakah ada yang berhasil? console-ramoops ATAU recovery.log sudah cukup
 set "OKFILE="
 if exist "%OUT%\console-ramoops-0.txt" set "OKFILE=1"
@@ -56,7 +56,7 @@ pause
 exit /b 0
 
 :no_adb
-echo  [!] adb tidak ditemukan.
+echo  [!] adb.exe tidak ada di folder ini.
 echo      Salin file ini ke folder platform-tools, lalu jalankan lagi.
 goto selesai
 :no_folder

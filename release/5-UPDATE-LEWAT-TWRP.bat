@@ -29,13 +29,13 @@ call :cek_hp
 if errorlevel 1 goto gagal
 echo.
 echo  Mengirim file ke HP...
-call adb push "%IMG%" /tmp/twrp-baru.img >nul 2>&1
+call .\adb.exe push "%IMG%" /tmp/twrp-baru.img >nul 2>&1
 if errorlevel 1 goto gagal_kirim
-call adb push twrp-update.sh /tmp/twrp-update.sh >nul 2>&1
+call .\adb.exe push twrp-update.sh /tmp/twrp-update.sh >nul 2>&1
 if errorlevel 1 goto gagal_kirim
 echo  Memasang TWRP, jangan cabut kabel...
 rem the phone re-checks device, partition and file, writes, then reads the partition back
-call adb shell "tr -d '\r' < /tmp/twrp-update.sh | sh" > "%HASIL%" 2>&1
+call .\adb.exe shell "tr -d '\r' < /tmp/twrp-update.sh | sh" > "%HASIL%" 2>&1
 findstr /c:"SELESAI" "%HASIL%" >nul
 if not errorlevel 1 goto berhasil
 findstr /c:"HP_LAIN" "%HASIL%" >nul
@@ -56,7 +56,7 @@ echo   1. Matikan HP, lalu tahan Power + Volume Atas.
 echo   2. Di TWRP buka Advanced - File Manager, lihat file /BUILD-INFO.txt
 echo      yang berisi tanggal build TWRP baru.
 rem Normal boot, not "reboot recovery": that writes boot-recovery to misc, so a TWRP that crashes would bootloop
-call adb reboot >nul 2>&1
+call .\adb.exe reboot >nul 2>&1
 if errorlevel 1 goto reboot_gagal
 echo.
 pause
@@ -81,8 +81,8 @@ pause
 exit /b 0
 
 :siapkan
-call adb version >nul 2>&1
-if errorlevel 1 goto no_adb
+rem only the adb next to this script, not an old one elsewhere on PATH
+if not exist "adb.exe" goto no_adb
 if not exist "%IMG%" goto no_file
 if not exist "twrp-update.sh" goto no_file
 echo  Memeriksa file TWRP...
@@ -94,7 +94,7 @@ echo  File TWRP OK.
 echo.
 exit /b 0
 :no_adb
-echo  [!] adb tidak ditemukan.
+echo  [!] adb.exe tidak ada di folder ini.
 echo      Salin SEMUA file paket ini ke folder platform-tools, lalu jalankan lagi.
 exit /b 1
 :no_file
@@ -108,7 +108,7 @@ exit /b 1
 
 :cek_hp
 set "M="
-for /f "skip=1 tokens=1,2" %%a in ('adb devices 2^>nul') do if not "%%b"=="" set "M=%%b"
+for /f "skip=1 tokens=1,2" %%a in ('.\adb.exe devices 2^>nul') do if not "%%b"=="" set "M=%%b"
 if not defined M goto no_hp
 if /i "%M%"=="recovery" goto hp_ok
 if /i "%M%"=="device" goto masih_android
