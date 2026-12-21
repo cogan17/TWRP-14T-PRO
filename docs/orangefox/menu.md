@@ -29,6 +29,8 @@ File **`STOK-…`** menghapus recovery kustom — jangan tertukar dengan `Orange
 - Ketuk backup yang ada → **Pulihkan** (Restore).
 - ⚠️ Di halaman backup, **Geser untuk Mengembalikan** = restore. Menghapus backup lewat **ikon tempat sampah** di kanan atas. Sejak ofox-v1.1 keduanya diberi peringatan kuning.
 
+- **Penyimpanan Internal** (sejak ofox-v1.9) mencadangkan seluruh `/sdcard` (foto, Download, WhatsApp, …). Simpan ke **USB OTG**: OrangeFox menolak menyimpannya di penyimpanan internal. Lihat [Buku Manual bab 9](buku-manual.md#backup-penyimpanan-internal-sejak-ofox-v19).
+
 Aturannya sama dengan TWRP: **Data** tidak berisi penyimpanan internal, restore Data hanya ke versi HyperOS yang sama, dan **jangan reset pabrik dulu** sebelum restore. Lihat [Backup](../backup.md).
 
 ## 🧹 Bersihkan (Wipe)

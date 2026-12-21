@@ -237,11 +237,24 @@ Di halaman yang sama ada **Ganti nama** (ikon pensil) dan **Hapus cadangan** (ik
 
 ### Aturan backup Data
 
-- Backup **Data** **tidak** berisi foto dan Download (penyimpanan internal). Salin itu ke PC terpisah.
+- Backup **Data** **tidak** berisi foto dan Download (penyimpanan internal). Cadangkan itu lewat **Penyimpanan Internal** ke flashdisk (di bawah) atau salin ke PC.
 - Restore Data **hanya ke versi HyperOS yang sama** dengan saat backup ([Update HyperOS](../update-hos.md)).
 - **Jangan reset pabrik atau Bersihkan Data sebelum restore** — restore sudah mengosongkan Data sendiri. Reset dari recovery memicu FRP ([bab 17](#17-reset-pabrik-dan-frp)).
 - Di Android 16, `/data/data` disambungkan ke `/data/user/0`. OrangeFox rilis ini memakai `OF_WORKAROUND_BACKUP_BUG`, jadi restore tidak gagal `extractTarFork() … 255` seperti TWRP lama.
 - Setelah restore Data, aplikasi kembali seperti **tanggal backup**: aplikasi yang dipasang setelah backup hilang, dan modul root kadang perlu dipasang ulang ([Root & Kernel](../root-dan-kernel.md)).
+
+### Backup Penyimpanan Internal (sejak ofox-v1.9)
+
+**Penyimpanan Internal** di daftar partisi mencadangkan seluruh `/sdcard` (`/data/media/0`): Download, DCIM, Pictures, WhatsApp, `Android/media`, `Android/data`, dan folder lain milik pengguna utama.
+
+1. Colokkan flashdisk (USB OTG). Ruang kosongnya harus lebih besar dari isi penyimpanan yang terpakai; FAT32 tetap bisa karena backup dipecah jadi beberapa file.
+2. **Cadangkan** → **Pilih Penyimpanan** → **Penyimpanan USB**.
+3. **Cadangan Baru** → centang **Penyimpanan Internal** (dan **Data** kalau perlu data aplikasi) → geser.
+
+- Tujuannya harus **flashdisk** (atau salin ke PC). OrangeFox menolak menyimpannya di penyimpanan internal ("FATAL ERROR"): backup itu akan ikut tercadang dan hilang saat Format Data atau flash ROM bersih.
+- Folder `Fox/BACKUPS` dan `TWRP` di penyimpanan internal ikut tercadang. Pindahkan dulu ke flashdisk kalau tidak mau ikut.
+- Ruang Kedua dan Aplikasi Ganda tidak ikut.
+- Saat dipulihkan, file dari backup dikembalikan **tanpa menghapus file yang sudah ada**, karena pengaturan **Lewati penghapusan saat memulihkan Penyimpanan** (pengaturan cadangan) nyala sejak awal. Kalau dimatikan, penyimpanan internal dikosongkan dulu.
 
 ## 10. Tab Bersihkan — wipe
 

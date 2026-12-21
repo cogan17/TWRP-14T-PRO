@@ -4,6 +4,17 @@
 
 Versi teratas = versi terbaru. Paket tiap versi ada di [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) (tag `ofox-…`) dan juga dibagikan lewat [Telegram](https://t.me/coganTWRP). Catatan rilis TWRP: [CHANGELOG.md](CHANGELOG.md).
 
+## ofox-v1.9 — 21 Des 2026
+
+### ✨ Baru
+- **Backup Penyimpanan Internal:** di **Cadangan Baru** kini ada **Penyimpanan Internal** (seluruh `/sdcard`: Download, DCIM, WhatsApp, `Android/media`, dan lainnya, milik pengguna utama). Simpan ke **flashdisk USB OTG**; OrangeFox menolak menyimpannya di penyimpanan internal itu sendiri. Saat dipulihkan, file yang sudah ada di HP tidak dihapus.
+
+### 🔧 Perbaikan
+- Bar atas: **"CPU: °C" yang kosong** diganti sisa ruang penyimpanan. Recovery HP ini tidak punya sensor suhu CPU (hanya baterai dan pengisian daya), jadi angkanya tidak pernah muncul. Pilihan **Tampilkan suhu CPU** disembunyikan dan layar kunci hanya menampilkan baterai.
+- Bar atas: **persen baterai tidak lagi menempel ke jam** saat jam di kanan.
+- `3-KEMBALI-KE-TWRP.bat` tetap memasang TWRP **v2.2**.
+- Untuk HyperOS OS3.0.302.0.WNNIDXM.
+
 ## ofox-v1.8 — 21 Des 2026
 
 ### ✨ Baru

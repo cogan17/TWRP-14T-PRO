@@ -237,11 +237,24 @@ The same page offers **Rename** (pencil icon) and **Delete Backup** (trash icon,
 
 ### Rules for Data backups
 
-- A **Data** backup does **not** include photos and Download (internal storage). Copy those to a PC separately.
+- A **Data** backup does **not** include photos and Download (internal storage). Back those up with **Internal Storage** to a USB drive (below) or copy them to a PC.
 - Restore Data **only to the same HyperOS version** it was made on ([Update HyperOS](../update-hos.en.md)).
 - **Don't factory reset or wipe Data before restoring** — restore empties Data by itself. A reset from recovery triggers FRP ([chapter 17](#17-factory-reset-and-frp)).
 - On Android 16, `/data/data` is bound to `/data/user/0`. This OrangeFox release uses `OF_WORKAROUND_BACKUP_BUG`, so restore doesn't fail with `extractTarFork() … 255` like old TWRP did.
 - After restoring Data, apps return to **the backup date**: apps installed after the backup are gone, and root modules sometimes need reinstalling ([Root & Kernel](../root-dan-kernel.en.md)).
+
+### Internal Storage backup (from ofox-v1.9)
+
+**Internal Storage** in the partition list backs up all of `/sdcard` (`/data/media/0`): Download, DCIM, Pictures, WhatsApp, `Android/media`, `Android/data` and every other folder of the main user.
+
+1. Plug in a USB drive (USB OTG). Its free space must be larger than what internal storage uses; FAT32 works because the backup is split into several files.
+2. **Backups** → **Select Storage** → **USB Storage**.
+3. **New Backup** → tick **Internal Storage** (and **Data** if you need app data) → swipe.
+
+- The target must be a **USB drive** (or copy it to a PC). OrangeFox refuses to store it on internal storage ("FATAL ERROR"): that backup would back itself up and vanish with a Format Data or a clean ROM flash.
+- The `Fox/BACKUPS` and `TWRP` folders on internal storage are included. Move them to the USB drive first if you don't want that.
+- Second Space and Dual Apps are not included.
+- Restoring puts the backed-up files back **without deleting files already there**, because **Skip wipe when restoring Storage** (backup settings) is on from the start. With it off, internal storage is emptied first.
 
 ## 10. Wipe tab
 
