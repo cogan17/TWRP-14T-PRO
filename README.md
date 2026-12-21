@@ -31,6 +31,9 @@
 >
 > **JIKA KALIAN TIDAK SUKA DENGAN KARYA ORANG LAIN TIDAK PERLU MENGEJEK APALAGI MENGHINA, HARGAI SATU SAMA LAIN!**
 
+> [!IMPORTANT]
+> **DWYOR — Do With Your Own Risk:** di OrangeFox (sejak ofox-v1.9), **memulihkan (restore) backup Penyimpanan Internal belum diuji di HP**. Memulihkannya menulis ulang file foto, Download, dan lainnya di HP. Kalau tetap mau memulihkan, simpan juga salinan file penting di PC dan pastikan **Lewati penghapusan saat memulihkan Penyimpanan** di pengaturan cadangan menyala ([Buku Manual OrangeFox bab 9](docs/orangefox/buku-manual.md#backup-penyimpanan-internal-sejak-ofox-v19)).
+
 > [!WARNING]
 > **Hanya untuk ROM stok HyperOS `OS3.0.302.0.WNNIDXM` (v1.8–v1.9 dan ofox-v1.2–v1.3) atau `OS3.0.301.0.WNNIDXM` (v1.7 dan ofox-v1.1).** Di *Setelan → Tentang ponsel* tertulis mis. `3.0.302.0.WNNIDXM`, kadang dengan akhiran seperti `.C07`. Versi lain dan **custom ROM** (mis. ROM berbasis ROM Vietnam) **tidak didukung**.
 >

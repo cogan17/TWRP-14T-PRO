@@ -7,7 +7,7 @@ Versi teratas = versi terbaru. Paket tiap versi ada di [Releases](https://github
 ## ofox-v1.9 — 21 Des 2026
 
 ### ✨ Baru
-- **Backup Penyimpanan Internal:** di **Cadangan Baru** kini ada **Penyimpanan Internal** (seluruh `/sdcard`: Download, DCIM, WhatsApp, `Android/media`, dan lainnya, milik pengguna utama). Simpan ke **flashdisk USB OTG**; OrangeFox menolak menyimpannya di penyimpanan internal itu sendiri. Saat dipulihkan, file yang sudah ada di HP tidak dihapus.
+- **Backup Penyimpanan Internal:** di **Cadangan Baru** kini ada **Penyimpanan Internal** (seluruh `/sdcard`: Download, DCIM, WhatsApp, `Android/media`, dan lainnya, milik pengguna utama). Simpan ke **flashdisk USB OTG**; OrangeFox menolak menyimpannya di penyimpanan internal itu sendiri. Saat dipulihkan, file yang sudah ada di HP tidak dihapus. ⚠️ **DWYOR:** memulihkan backup ini belum diuji di HP; simpan juga salinan file penting di PC.
 
 ### 🔧 Perbaikan
 - Bar atas: **"CPU: °C" yang kosong** diganti sisa ruang penyimpanan. Recovery HP ini tidak punya sensor suhu CPU (hanya baterai dan pengisian daya), jadi angkanya tidak pernah muncul. Pilihan **Tampilkan suhu CPU** disembunyikan dan layar kunci hanya menampilkan baterai.

@@ -254,6 +254,7 @@ The same page offers **Rename** (pencil icon) and **Delete Backup** (trash icon,
 - The target must be a **USB drive** (or copy it to a PC). OrangeFox refuses to store it on internal storage ("FATAL ERROR"): that backup would back itself up and vanish with a Format Data or a clean ROM flash.
 - The `Fox/BACKUPS` and `TWRP` folders on internal storage are included. Move them to the USB drive first if you don't want that.
 - Second Space and Dual Apps are not included.
+- ⚠️ **DWYOR — restoring an Internal Storage backup hasn't been tested on a phone yet.** Keep a copy of important files on a PC before you restore.
 - Restoring puts the backed-up files back **without deleting files already there**, because **Skip wipe when restoring Storage** (backup settings) is on from the start. With it off, internal storage is emptied first.
 
 ## 10. Wipe tab

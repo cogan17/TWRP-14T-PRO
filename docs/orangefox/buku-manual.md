@@ -254,6 +254,7 @@ Di halaman yang sama ada **Ganti nama** (ikon pensil) dan **Hapus cadangan** (ik
 - Tujuannya harus **flashdisk** (atau salin ke PC). OrangeFox menolak menyimpannya di penyimpanan internal ("FATAL ERROR"): backup itu akan ikut tercadang dan hilang saat Format Data atau flash ROM bersih.
 - Folder `Fox/BACKUPS` dan `TWRP` di penyimpanan internal ikut tercadang. Pindahkan dulu ke flashdisk kalau tidak mau ikut.
 - Ruang Kedua dan Aplikasi Ganda tidak ikut.
+- ⚠️ **DWYOR — memulihkan backup Penyimpanan Internal belum diuji di HP.** Simpan juga salinan file penting di PC sebelum memulihkan.
 - Saat dipulihkan, file dari backup dikembalikan **tanpa menghapus file yang sudah ada**, karena pengaturan **Lewati penghapusan saat memulihkan Penyimpanan** (pengaturan cadangan) nyala sejak awal. Kalau dimatikan, penyimpanan internal dikosongkan dulu.
 
 ## 10. Tab Bersihkan — wipe
