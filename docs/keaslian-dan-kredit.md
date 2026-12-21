@@ -43,6 +43,7 @@ TWRP dan OrangeFox rothko di repo ini dibangun dan dirilis otomatis oleh GitHub 
 |---|---|
 | **[JonesqPacMan](https://github.com/JonesqPacMan)** | Device tree asal rothko: [android_device_xiaomi_rothko_twrp](https://github.com/JonesqPacMan/android_device_xiaomi_rothko_twrp) ("Initial Release", 21 Sep 2025). Repo ini melanjutkan langsung dari commit terakhirnya (`b246a04`). Tree yang sama dipakai **TWRP dan OrangeFox** |
 | **Cogan17** | Maintainer: port ke HyperOS 3 / Android 16, dekripsi pola (Gatekeeper), vendor_boot dua-fragmen, sinkron firmware, paket & skrip end user, CI dan rilis; port **OrangeFox** (build `fox_16.0`, patch vold Weaver→Gatekeeper, paket pasang/kembali) |
+| **[QCerberusQ](https://github.com/QCerberusQ)** (Furkan Enes) | Perangkat cadangan USB OTG (`/dev/block/sdd`) untuk flashdisk tanpa tabel partisi, dari tree [OFRP-android_device_xiaomi_rothko](https://github.com/QCerberusQ/OFRP-android_device_xiaomi_rothko); dipakai di **OrangeFox** sejak ofox-v1.8 |
 | **[TeamWin Recovery Project](https://twrp.me)** | TWRP itu sendiri — juga dasar OrangeFox |
 | **[OrangeFox Recovery Project](https://gitlab.com/OrangeFox)** | OrangeFox itu sendiri: kode recovery, tema, manifest `fox_16.0`, `foxcli`. Tim inti menurut halaman *Tentang* di OrangeFox: **DarthJabba9**, **MrYacha**, **fordownloads** |
 | **[minimal-manifest-twrp](https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp)** | Manifest sumber build TWRP |
