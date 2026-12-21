@@ -4,6 +4,17 @@
 
 The top version = the latest one. Every version's package is on [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) (tags `ofox-…`) and is also shared on [Telegram](https://t.me/coganTWRP). TWRP release notes: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## ofox-v1.9 — 21 Dec 2026
+
+### ✨ What's new
+- **Internal Storage backup:** **New Backup** now lists **Internal Storage** (all of `/sdcard`: Download, DCIM, WhatsApp, `Android/media` and the rest, for the main user). Save it to a **USB OTG drive**; OrangeFox refuses to store it on internal storage itself. Restoring it doesn't delete files already on the phone.
+
+### 🔧 What's fixed
+- Status bar: the **empty "CPU: °C"** now shows free storage instead. This phone's recovery has no CPU temperature sensor (only battery and charger), so the number never appeared. The **Show CPU temperature** switch is hidden and the lock screen shows only the battery.
+- Status bar: the **battery percentage no longer touches the clock** when the clock is on the right.
+- `3-KEMBALI-KE-TWRP.bat` still installs TWRP **v2.2**.
+- For HyperOS OS3.0.302.0.WNNIDXM.
+
 ## ofox-v1.8 — 21 Dec 2026
 
 ### ✨ What's new

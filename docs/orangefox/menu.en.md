@@ -29,6 +29,8 @@ The **`STOK-…`** file removes the custom recovery — don't mix it up with `Or
 - Tap an existing backup → **Restore** (Pulihkan).
 - ⚠️ On a backup's page, **Swipe to Restore** restores it. To delete a backup, tap the **trash icon** at the top right. From ofox-v1.1 both screens show a yellow warning.
 
+- **Internal Storage** (from ofox-v1.9) backs up all of `/sdcard` (photos, Download, WhatsApp, …). Save it to **USB OTG**: OrangeFox refuses to store it on internal storage. See [User Manual chapter 9](buku-manual.en.md#internal-storage-backup-from-ofox-v19).
+
 Same rules as TWRP: **Data** doesn't include internal storage, restore Data only onto the same HyperOS version, and **don't factory reset first** before a restore. See [Backup](../backup.en.md).
 
 ## 🧹 Wipe (Bersihkan)
