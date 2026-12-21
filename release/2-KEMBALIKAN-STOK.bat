@@ -27,12 +27,12 @@ call :cek_hp
 if errorlevel 1 goto gagal
 echo.
 echo  Mengembalikan file asli, jangan cabut kabel...
-call fastboot flash vendor_boot "%IMG%"
+call .\fastboot.exe flash vendor_boot "%IMG%"
 if errorlevel 1 goto gagal_flash
 echo.
 echo  BERHASIL. HP dinyalakan ulang ke Android.
 echo  Booting pertama bisa sampai 3 menit, tunggu saja.
-call fastboot reboot >nul 2>&1
+call .\fastboot.exe reboot >nul 2>&1
 if errorlevel 1 goto reboot_gagal
 echo.
 pause
@@ -58,8 +58,9 @@ pause
 exit /b 0
 
 :siapkan
-call fastboot --version >nul 2>&1
-if errorlevel 1 goto no_fastboot
+rem only the fastboot next to this script: an old one elsewhere on PATH (Minimal ADB, flash tools)
+rem may not know vendor_boot has slots and fails with "partition does not exist" (16 Dec 2026)
+if not exist "fastboot.exe" goto no_fastboot
 if not exist "%IMG%" goto no_file
 echo  Memeriksa file stok...
 set "H="
@@ -70,8 +71,9 @@ echo  File stok OK.
 echo.
 exit /b 0
 :no_fastboot
-echo  [!] fastboot tidak ditemukan.
-echo      Salin SEMUA file paket ini ke folder platform-tools, lalu jalankan lagi.
+echo  [!] fastboot.exe tidak ada di folder ini.
+echo      Salin SEMUA file paket ini ke folder platform-tools (yang berisi fastboot.exe),
+echo      lalu jalankan lagi dari folder itu.
 exit /b 1
 :no_file
 echo  [!] File %IMG% tidak ada di folder ini.
@@ -84,10 +86,10 @@ exit /b 1
 
 :cek_hp
 set "DEV="
-for /f %%a in ('fastboot devices 2^>nul') do set "DEV=%%a"
+for /f %%a in ('.\fastboot.exe devices 2^>nul') do set "DEV=%%a"
 if not defined DEV goto no_hp
 set "P="
-for /f "tokens=1,2" %%a in ('fastboot getvar product 2^>^&1') do if /i "%%a"=="product:" set "P=%%b"
+for /f "tokens=1,2" %%a in ('.\fastboot.exe getvar product 2^>^&1') do if /i "%%a"=="product:" set "P=%%b"
 if not defined P goto wrong_hp
 if /i not "%P%"=="rothko" goto wrong_hp
 echo  HP terdeteksi: %P%

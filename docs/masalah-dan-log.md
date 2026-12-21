@@ -42,3 +42,4 @@ Keduanya menyimpan hasil ke folder **`Downloads`** di PC, lalu membuka foldernya
 | Zip paket ditolak *Invalid zip file format* | zip v1.3 ke bawah khusus PC | [Tanya-Jawab](tanya-jawab.md) |
 | Repair gagal *device or resource busy* | MTP masih aktif | Mount → Nonaktifkan MTP |
 | HP terus masuk recovery | loop *boot-recovery* | FASTBOOT → `.bat` ([Tanya-Jawab](tanya-jawab.md)) |
+| `.bat` gagal: `partition does not exist` | `fastboot` lama dari folder lain, bukan dari platform-tools | Ekstrak paket ke folder **platform-tools terbaru** dan jalankan `.bat` dari sana; tidak ada yang tertulis |

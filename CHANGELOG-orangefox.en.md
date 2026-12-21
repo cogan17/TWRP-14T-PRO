@@ -4,6 +4,17 @@
 
 The top version = the latest one. Every version's package is on [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) (tags `ofox-…`) and is also shared on [Telegram](https://t.me/coganTWRP). TWRP release notes: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## ofox-v1.8 — 21 Dec 2026
+
+### ✨ What's new
+- **USB OTG:** flash drives formatted without a partition table can now be read (taken from QCerberusQ's OFRP rothko tree).
+
+### 🔧 What's fixed
+- **The `.bat` files only use the `fastboot.exe` / `adb.exe` in their own folder.** Run from another folder, a `.bat` could pick up an old fastboot from another program (Minimal ADB, flash tools) and fail with `partition does not exist`. Now it stops before writing and asks you to extract the package into the platform-tools folder.
+- Guide: **Install Image** doesn't check the file. An image corrupted while downloading makes the phone loop on the Mi logo, so use the package zip (it checks the sha256) or compare the image's sha256 first.
+- `3-KEMBALI-KE-TWRP.bat` still installs TWRP **v2.2**.
+- For HyperOS OS3.0.302.0.WNNIDXM.
+
 ## ofox-v1.7 — 16 Dec 2026
 
 ### ✨ What's new

@@ -42,3 +42,4 @@ Both save the results to your PC's **`Downloads`** folder, then open the folder 
 | Package zip refused: *Invalid zip file format* | zips up to v1.3 are PC-only | [FAQ](tanya-jawab.en.md) |
 | Repair fails with *device or resource busy* | MTP still on | Mount → Disable MTP |
 | The phone keeps entering recovery | *boot-recovery* loop | FASTBOOT → `.bat` ([FAQ](tanya-jawab.en.md)) |
+| A `.bat` fails with `partition does not exist` | an old `fastboot` from another folder, not from platform-tools | Extract the package into the **latest platform-tools** folder and run the `.bat` from there; nothing was written |
