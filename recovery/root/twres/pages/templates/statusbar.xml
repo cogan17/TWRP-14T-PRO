@@ -11,9 +11,18 @@
 			</text>
 			<text style="text_status">
 				<condition var1="show_cpu_temp" var2="1"/>
+				<condition var1="tw_no_cpu_temp" var2="0"/>
 				<condition var1="center_clock" op="!=" var2="2"/>
 				<placement x="%status_indent_left%" y="%status_info_y%"/>
 				<text>{@cpu_temp}</text>
+			</text>
+			<!-- rothko: recovery has no CPU thermal zone (only battery/charger), so "CPU: °C" stayed empty -->
+			<text style="text_status">
+				<condition var1="show_cpu_temp" var2="1"/>
+				<condition var1="tw_no_cpu_temp" var2="1"/>
+				<condition var1="center_clock" op="!=" var2="2"/>
+				<placement x="%status_indent_left%" y="%status_info_y%"/>
+				<text>%tw_storage_free_size% MB</text>
 			</text>
 			<text style="text_status">
 				<condition var1="tw_simulate_actions" var2="1"/>

@@ -431,10 +431,12 @@
 		<variable name="lb_group_l10" value="980"/>
 
 		<!-- Battery -->
-		<variable name="battery_12_x" value="880-%status_indent_right%"/>
-		<variable name="battery_24_x" value="940-%status_indent_right%"/>
-		<variable name="battery_2_12_x" value="900-%status_indent_right%"/>
-		<variable name="battery_2_24_x" value="960-%status_indent_right%"/>
+		<!-- rothko: 30 further left than OrangeFox (880/940/900/960); with the clock on the right,
+		     "40%" ended 5-12 px before "22:31" on the 1220 px screen -->
+		<variable name="battery_12_x" value="850-%status_indent_right%"/>
+		<variable name="battery_24_x" value="910-%status_indent_right%"/>
+		<variable name="battery_2_12_x" value="870-%status_indent_right%"/>
+		<variable name="battery_2_24_x" value="930-%status_indent_right%"/>
 
 		<variable name="battery_y" value="%status_info_y%+6"/>
 		<variable name="battery_2_y" value="%status_info_y%+10"/>

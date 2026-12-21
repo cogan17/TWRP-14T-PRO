@@ -75,3 +75,8 @@
 # Removable storage: UFS uses sda-sdc (dmesg), so sdd is the first USB disk; plain sdd = a stick
 # formatted without a partition table (used only when sdd1 does not exist)
 /usb_otg                auto    /dev/block/sdd1 /dev/block/sdd              flags=display="External Storage [ usb-otg ]";storage;wipeingui;removable;fsflags=utf8
+
+# Internal storage (/sdcard = /data/media/0 of the main user) as a backup item, bind-mounted only while
+# backing up/restoring. OrangeFox refuses to back it up onto internal storage itself, so the target is a
+# USB stick; restoring keeps files already on the phone ("Skip wipe when restoring Storage", on by default)
+/storage                ext4    /data/media/0                               flags=display="Internal Storage";usermrf;backup=1;fsflags=bind;removable
