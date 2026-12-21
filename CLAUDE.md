@@ -51,6 +51,7 @@ Recovery untuk Xiaomi 14T Pro (`rothko`, HyperOS, Android 16) di `cogan17/TWRP-1
 
 - Owner menguji di HP **hanya build yang akan dirilis**, atau build uji yang sudah disepakati (mis. OrangeFox tahap 1). Kompatibilitas lain dibuktikan di CI.
 - Label "diuji di HP" hanya untuk build yang benar-benar diuji owner.
+- **Pekerjaan rumah (owner, 21 Des 2026):** memulihkan backup **Penyimpanan Internal** OrangeFox (ofox-v1.9) belum diuji di HP, jadi ditandai **DWYOR** di README (ID+EN), Buku Manual OrangeFox bab 9 dan `CHANGELOG-orangefox`. Setelah owner membuktikannya di HP, hapus ketiga catatan itu.
 
 ## Checkpoint
 
