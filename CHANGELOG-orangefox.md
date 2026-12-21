@@ -4,6 +4,17 @@
 
 Versi teratas = versi terbaru. Paket tiap versi ada di [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) (tag `ofox-…`) dan juga dibagikan lewat [Telegram](https://t.me/coganTWRP). Catatan rilis TWRP: [CHANGELOG.md](CHANGELOG.md).
 
+## ofox-v1.8 — 21 Des 2026
+
+### ✨ Baru
+- **USB OTG:** flashdisk yang diformat tanpa tabel partisi kini bisa dibaca (diambil dari tree OFRP rothko QCerberusQ).
+
+### 🔧 Perbaikan
+- **`.bat` hanya memakai `fastboot.exe` / `adb.exe` di foldernya sendiri.** Sebelumnya, kalau dijalankan dari folder lain, `.bat` bisa memakai fastboot lama dari program lain (Minimal ADB, alat flash) dan gagal dengan `partition does not exist`. Sekarang `.bat` berhenti sebelum menulis dan meminta paket diekstrak ke folder platform-tools.
+- Panduan: **Pasang Image** tidak memeriksa file. Image yang rusak saat diunduh membuat HP muter di logo Mi, jadi pakai zip paket (memeriksa sha256) atau cocokkan sha256 image dulu.
+- `3-KEMBALI-KE-TWRP.bat` tetap memasang TWRP **v2.2**.
+- Untuk HyperOS OS3.0.302.0.WNNIDXM.
+
 ## ofox-v1.7 — 16 Des 2026
 
 ### ✨ Baru
