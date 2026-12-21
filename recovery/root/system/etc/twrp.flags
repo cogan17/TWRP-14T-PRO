@@ -72,5 +72,6 @@
 /tee                    emmc    /dev/block/by-name/tee                      flags=display="tee";slotselect;backup=1
 /vcp                    emmc    /dev/block/by-name/vcp                      flags=display="vcp";slotselect;backup=1
 
-# Removable storage
-/usb_otg                auto    /dev/block/sdd1                             flags=display="External Storage [ usb-otg ]";storage;wipeingui;removable;fsflags=utf8
+# Removable storage: UFS uses sda-sdc (dmesg), so sdd is the first USB disk; plain sdd = a stick
+# formatted without a partition table (used only when sdd1 does not exist)
+/usb_otg                auto    /dev/block/sdd1 /dev/block/sdd              flags=display="External Storage [ usb-otg ]";storage;wipeingui;removable;fsflags=utf8
