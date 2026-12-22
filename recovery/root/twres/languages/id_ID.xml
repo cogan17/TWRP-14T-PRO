@@ -975,8 +975,8 @@
 		
 		<!-- About -->
 		<string name="abt_maintainer">Pemelihara</string>
-		<string name="abt_fd">Pembuat tema &amp; amp;  perancang</string>
-		<string name="abt_bork">CEO, Situs &amp; amp;  UI</string>
+		<string name="abt_fd">Pembuat tema &amp; perancang</string>
+		<string name="abt_bork">CEO, Situs &amp; UI</string>
 		<string name="abt_dj">Sistem bentukan, pengelola legenda</string>
 		<string name="abt_front">Pengembang frontend</string>
 		<string name="abt_back">Pengembang garis belakang</string>
