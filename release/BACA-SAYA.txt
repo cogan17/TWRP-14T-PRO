@@ -9,6 +9,7 @@ ISI PAKET
   4-LOG-BOOTLOOP.bat      : mengambil catatan kalau HP sempat bootloop
   5-UPDATE-LEWAT-TWRP.bat : update TWRP dari PC saat HP sudah di TWRP
   twrp-update.sh          : dipakai otomatis oleh 5-UPDATE-LEWAT-TWRP.bat
+  META-INF, vbtool, pasang-universal.sh : supaya zip ini bisa di-flash di TWRP
   @TWRP_IMG@
   @STOCK_IMG@
   Jangan mengganti nama file .img di atas.
@@ -18,6 +19,14 @@ SYARAT
   - HP memakai firmware @VERSION@
     (cek di Setelan > Tentang ponsel > Versi HyperOS).
   - Komputer Windows dengan Android platform-tools (fastboot dan adb).
+
+VERSI HYPEROS LAIN
+  - File .bat dan .img HANYA untuk @VERSION@.
+  - Zip ini, kalau di-flash dari TWRP/OrangeFox, bisa untuk semua versi
+    HyperOS stok 14T Pro: bagian Android diambil dari HP sendiri.
+    vendor_boot stok dicadangkan dulu ke penyimpanan internal, folder
+    STOK-14TPro. Salin ke PC: itu jalan kembali untuk versi HyperOS-mu.
+    Diuji di @VERSION@; versi lain DWYOR (risiko sendiri).
 
 CARA MEMASANG
   1. Salin SEMUA file paket ini ke folder platform-tools
@@ -43,4 +52,4 @@ KALAU HP BOOTLOOP ATAU ADA MASALAH
 
 JANGAN
   - Jangan pilih Format Data atau Wipe di TWRP (data akan hilang).
-  - Jangan memakai paket ini untuk firmware selain @VERSION@.
+  - Jangan memakai file .bat dan .img untuk firmware selain @VERSION@.

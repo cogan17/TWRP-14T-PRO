@@ -52,7 +52,8 @@ jobs:
         with:
           path: repo
           # after a build: the commit that was built (both variants), so binary, overlay, labels and tag agree
-          ref: ${{ github.event.workflow_run.head_sha || (env.VARIANT == 'ofox' && 'orangefox' || '') }}
+          # by hand: the branch it was started on (a test build of a feat/ branch); from the default branch, ofox means orangefox
+          ref: ${{ github.event.workflow_run.head_sha || (env.VARIANT == 'ofox' && github.ref_name == github.event.repository.default_branch && 'orangefox' || '') }}
 
       # firmware the device tree was extracted from (written by "Extract stock blobs")
       - name: Load firmware info
@@ -135,6 +136,14 @@ jobs:
           Tanggal     : $(date -u '+%Y-%m-%d %H:%M UTC')
           Cek keaslian: gh attestation verify <file> --repo cogan17/TWRP-14T-PRO
           INFO
+          # the About Us page shows the same version
+          { grep -rlF '@BUILD_VER@' repo/recovery/root || true; } | xargs -r sed -i "s/@BUILD_VER@/$BUILD_VER/g"
+          # vbtool puts this recovery into any phone's own vendor_boot (package zip; in OrangeFox also after a ROM)
+          (cd repo/.github/scripts/vbtool && [ -z "$(gofmt -l .)" ] && go vet . && export CGO_ENABLED=0 &&
+            go build -o "$RUNNER_TEMP/vbtool" . && GOARCH=arm64 go build -trimpath -ldflags='-s -w -buildid=' -o "$GITHUB_WORKSPACE/vbtool" .)
+          if [ "$VARIANT" = ofox ]; then
+            install -m755 vbtool repo/release/pasang-universal.sh repo/recovery/root/system/bin/
+          fi
           python3 - <<'EOF'
           import os
           d = open('all.cpio', 'rb').read()
@@ -261,6 +270,21 @@ jobs:
           else d="lib/modules: twrp $([ -d "$mt" ] && echo ada || echo hilang), stok $nm file"; ds=2; fi
           check "lib/modules identical to stock ($nm files)" '[ "$ds" = 0 ]'
           [ "$ds" = 0 ] || echo "::warning title=modules diff::$(echo "$d" | head -20 | tr '\n' ';')"
+          # the universal install, on the real stock image: vbtool compares its own result with both sources, and
+          # Google's tools read it once more. It must also refuse a stock image with one flipped byte.
+          vb=$RUNNER_TEMP/vbtool
+          uni() { "$vb" swap stock/vendor_boot.img twrp/vendor_boot.img uni.img && mkdir u-uni f-uni &&
+            python3 ~/mkbootimg/unpack_bootimg.py --boot_img uni.img --out u-uni > uni.txt &&
+            cmp u-uni/vendor_ramdisk01 u-twrp/vendor_ramdisk01 && cmp u-uni/dtb u-stock/dtb && [ "$(cl uni)" = "$(cl stock)" ] &&
+            zstd -dqc u-uni/vendor_ramdisk00 | (cd f-uni && cpio -idm --quiet --no-absolute-filenames) &&
+            diff -r --no-dereference f-uni/lib frag-stock-vendor_ramdisk00/lib &&
+            diff -r --no-dereference f-uni/first_stage_ramdisk frag-stock-vendor_ramdisk00/first_stage_ramdisk &&
+            [ "$(ls f-uni | tr '\n' ' ')" = "first_stage_ramdisk lib " ] &&
+            cp uni.img vendor_boot.img && python3 ~/avb/avbtool.py verify_image --image vendor_boot.img; }
+          check "universal install: stock Android part + this recovery" uni
+          cp stock/vendor_boot.img rusak.img && printf '\125' | dd of=rusak.img bs=1 seek=5000000 conv=notrunc status=none
+          check "universal install refuses a damaged vendor_boot" '! cmp -s rusak.img stock/vendor_boot.img && ! "$vb" swap rusak.img twrp/vendor_boot.img rusak-hasil.img && [ ! -e rusak-hasil.img ]'
+          check "About Us shows the version" '[ "$(grep -rlF "$BUILD_VER" r-twrp/twres/portrait.xml r-twrp/twres/pages/settings.xml 2>/dev/null | wc -l)" = 1 ] && ! grep -rqF "@BUILD_VER@" r-twrp/twres'
           exit $bad
 
       - name: OrangeFox package
@@ -282,10 +306,11 @@ jobs:
           want=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$rel" --jq ".assets[] | select(.name == \"$t\") | .digest")
           [ "sha256:$(sha256sum "ofox/$t" | cut -d' ' -f1)" = "$want" ] || { echo "::error title=TWRP image::$t from $rel does not match its release digest ($want)"; exit 1; }
           sum() { sha256sum "ofox/$1" | cut -d' ' -f1; }
-          os=$(sum $o); ts=$(sum $t); ss=$(sum $s)
+          cp vbtool ofox/vbtool
+          os=$(sum $o); ts=$(sum $t); ss=$(sum $s); vs=$(sum vbtool)
           # the TWRP package files, filled in for one image; "TWRP" in their text becomes OrangeFox
           fill() { sed -e "s/@VERSION@/$VERSION/g" -e "s/@TWRP_IMG@/$1/g" -e "s/@TWRP_SHA256@/$2/g" \
-                       -e "s/@STOCK_IMG@/$s/g" -e "s/@STOCK_SHA256@/$ss/g" "${@:3}"; }
+                       -e "s/@STOCK_IMG@/$s/g" -e "s/@STOCK_SHA256@/$ss/g" -e "s/@VBTOOL_SHA256@/$vs/g" "${@:3}"; }
           fox='s/TWRP/OrangeFox/g'; crlf='s/$/\r/'
           fill $o $os -e "$fox" -e "$crlf" repo/release/1-PASANG-TWRP.bat > ofox/1-PASANG-ORANGEFOX.bat
           fill $o $os -e "$fox" -e "$crlf" repo/release/2-KEMBALIKAN-STOK.bat > ofox/2-KEMBALIKAN-STOK.bat
@@ -294,7 +319,7 @@ jobs:
           a=META-INF/com/google/android; mkdir -p ofox/$a
           fill $o $os -e "$fox" repo/release/$a/update-binary > ofox/$a/update-binary
           fill $o $os repo/release/$a/updater-script > ofox/$a/updater-script
-          fill $o $os repo/release/twrp-update.sh > ofox/twrp-update.sh
+          cp repo/release/pasang-universal.sh ofox/
           # the guide names all three images and both versions
           sed -e "s/@VERSION@/$VERSION/g" -e "s/@OFOX_VER@/$BUILD_VER/g" -e "s/@TWRP_VER@/$rel/g" \
               -e "s/@TWRP_IMG@/$t/g" -e "s/@STOCK_IMG@/$s/g" -e "$crlf" \
@@ -312,7 +337,15 @@ jobs:
             $t
             $s
             PANDUAN-ORANGEFOX.html : panduan lengkap, bisa dibuka offline
-            META-INF, twrp-update.sh : supaya zip ini bisa di-flash di TWRP
+            META-INF, vbtool, pasang-universal.sh : supaya zip ini bisa di-flash
+                         di TWRP/OrangeFox, untuk semua versi HyperOS stok
+
+          VERSI HYPEROS
+            Zip lewat recovery : semua versi HyperOS stok 14T Pro. Bagian Android
+                         diambil dari HP sendiri; vendor_boot stok dicadangkan ke
+                         penyimpanan internal, folder STOK-14TPro. Salin ke PC.
+                         Diuji di $VERSION; versi lain DWYOR.
+            File .bat dan .img : HANYA untuk $VERSION.
 
           CARA PASANG
             Lewat TWRP : salin zip ini ke HP (tidak perlu diekstrak),
@@ -391,9 +424,10 @@ jobs:
           mkdir dist
           cp twrp/vendor_boot.img dist/$t
           cp stock/vendor_boot.img dist/$s
-          ts=$(sha256sum dist/$t | cut -d' ' -f1); ss=$(sha256sum dist/$s | cut -d' ' -f1)
+          cp vbtool dist/vbtool
+          ts=$(sha256sum dist/$t | cut -d' ' -f1); ss=$(sha256sum dist/$s | cut -d' ' -f1); vs=$(sha256sum vbtool | cut -d' ' -f1)
           fill() { sed -e "s/@VERSION@/$VERSION/g" -e "s/@TWRP_IMG@/$t/g" -e "s/@TWRP_SHA256@/$ts/g" \
-                       -e "s/@STOCK_IMG@/$s/g" -e "s/@STOCK_SHA256@/$ss/g" "$@"; }
+                       -e "s/@STOCK_IMG@/$s/g" -e "s/@STOCK_SHA256@/$ss/g" -e "s/@VBTOOL_SHA256@/$vs/g" "$@"; }
           for f in repo/release/*; do
             [ -f "$f" ] || continue
             # Windows scripts and notes: fill in names and hashes, CRLF line endings

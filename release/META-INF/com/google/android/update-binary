@@ -1,17 +1,25 @@
 #!/sbin/sh
-# TWRP Install (zip): reuses twrp-update.sh, the same checks as 5-UPDATE-LEWAT-TWRP.bat
+# TWRP Install (zip): the recovery from the package image goes into the phone's own vendor_boot
 OUTFD=$2; ZIP=$3
 say() { echo "ui_print $1" > /proc/self/fd/$OUTFD; echo ui_print > /proc/self/fd/$OUTFD; }
-say "TWRP rothko - update ke @TWRP_IMG@"
-say "Paket ini HANYA untuk HyperOS @VERSION@ (ROM stok). Versi lain atau custom ROM bisa bootloop."
-unzip -p "$ZIP" "@TWRP_IMG@" > /tmp/twrp-baru.img
-hasil=$(unzip -p "$ZIP" twrp-update.sh | tr -d '\r' | sh)
-rm -f /tmp/twrp-baru.img
-case "$hasil" in
-  SELESAI) say "Berhasil: TWRP ditulis ke vendor_boot dan sudah dicek ulang."; say "Reboot -> System, lalu masuk TWRP seperti biasa."; exit 0 ;;
-  HP_LAIN) say "GAGAL: ini bukan Xiaomi 14T Pro (rothko). Tidak ada yang ditulis." ;;
-  TIDAK_ADA_PARTISI) say "GAGAL: partisi vendor_boot tidak ditemukan. Tidak ada yang ditulis." ;;
-  KIRIM_RUSAK|'') say "GAGAL: zip rusak / unduhan tidak lengkap. Tidak ada yang ditulis. Unduh ulang." ;;
-  *) say "GAGAL MENULIS vendor_boot ($hasil). JANGAN reboot."; say "Flash ulang zip ini, atau pakai 2-KEMBALIKAN-STOK.bat dari PC." ;;
-esac
-exit 1
+W=/tmp/paket-rothko
+batal() { say "$1"; rm -rf $W; exit 1; }
+say "TWRP rothko - pasang/update ke @TWRP_IMG@"
+say "Untuk semua versi HyperOS stok. Diuji di @VERSION@, versi lain DWYOR."
+rm -rf $W; mkdir -p $W || exit 1
+unzip -p "$ZIP" "@TWRP_IMG@" > $W/recovery.img
+unzip -p "$ZIP" vbtool > $W/vbtool
+unzip -p "$ZIP" pasang-universal.sh | tr -d '\r' > $W/pasang.sh
+[ "$(sha256sum $W/recovery.img | cut -d' ' -f1)" = @TWRP_SHA256@ ] &&
+[ "$(sha256sum $W/vbtool | cut -d' ' -f1)" = @VBTOOL_SHA256@ ] && [ -s $W/pasang.sh ] ||
+  batal "GAGAL: zip rusak / unduhan tidak lengkap. Tidak ada yang ditulis. Unduh ulang."
+chmod 755 $W/vbtool
+# after a ROM was installed the phone starts from the other slot next: that is where recovery has to go
+kini=$(getprop ro.boot.slot_suffix)
+case "$(bootctl get-active-boot-slot 2>/dev/null)" in 0) slot=_a ;; 1) slot=_b ;; *) slot=$kini ;; esac
+[ "$slot" = "$kini" ] || say "ROM baru ada di slot $slot, jadi recovery dipasang di sana."
+sh $W/pasang.sh $W/vbtool $W/recovery.img "$slot" > $W/pesan 2>&1; r=$?
+while IFS= read -r b; do say "$b"; done < $W/pesan
+rm -rf $W
+[ $r = 0 ] || exit 1
+say "Reboot -> System, lalu masuk TWRP seperti biasa."
