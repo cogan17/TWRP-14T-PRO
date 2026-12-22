@@ -112,8 +112,9 @@
   <ul>
     <li>TWRP dan OrangeFox <b>tinggal di tempat yang sama</b> (<b>vendor_boot</b>). Yang terpasang hanya satu;
       memasang yang satu otomatis menggantikan yang lain.</li>
-    <li><b>vendor_boot</b> juga berisi modul yang <b>dipakai Android saat boot normal</b>. Karena itu image harus
-      untuk versi HyperOS yang <b>sama persis</b>: paket ini untuk <b>@VERSION@</b>.</li>
+    <li><b>vendor_boot</b> juga berisi modul yang <b>dipakai Android saat boot normal</b>. Karena itu file <b>.bat</b> dan
+      <b>.img</b> hanya untuk versi HyperOS yang <b>sama persis</b>: <b>@VERSION@</b>. <b>Zip</b> yang di-flash dari
+      recovery mengambil modul itu dari HP sendiri, jadi bisa untuk semua HyperOS stok.</li>
     <li>Data, foto dan aplikasi <b>tidak tersentuh</b> saat memasang, mengganti atau melepas OrangeFox.</li>
   </ul>
 </div>
@@ -121,7 +122,8 @@
 <h2 id="siap"><span class="n">2.</span> Persiapan &amp; cek file</h2>
 <div class="card">
   <ul>
-    <li>Versi HyperOS (<i>Setelan → Tentang ponsel</i>) harus <b>@VERSION@</b>.</li>
+    <li>Versi HyperOS (<i>Setelan → Tentang ponsel</i>) harus <b>@VERSION@</b> untuk file .bat dan .img.
+      Zip lewat recovery: semua HyperOS stok, versi lain risiko sendiri (DWYOR). Custom ROM tidak didukung.</li>
     <li>Bootloader sudah <b>ter-unlock</b>. Baterai minimal <b>50%</b>. Foto dan Download sudah disalin ke PC.</li>
     <li><b>Tanpa PC:</b> cukup TWRP atau OrangeFox yang sudah terpasang.</li>
     <li><b>Lewat PC:</b> komputer <b>Windows</b>, kabel USB yang bagus, dan folder <b>platform-tools</b>
@@ -145,7 +147,8 @@
     <li>Masuk TWRP → <b>Install</b> → pilih zip itu → geser.</li>
     <li>Tunggu tulisan <b>Berhasil</b> → <b>Reboot → Recovery</b>.</li>
   </ol>
-  <p>Zip mengecek HP dan file, menulis OrangeFox ke <b>vendor_boot</b>, lalu memeriksa ulang.
+  <p>Zip mengecek HP dan file, mencadangkan vendor_boot stok ke folder <b>STOK-14TPro</b> (kalau masih stok; salin ke PC),
+  menulis OrangeFox ke <b>vendor_boot</b>, lalu memeriksa ulang.
   Kalau ada yang tidak cocok, <b>tidak ada yang ditulis</b>.</p>
   <p><b>Dari OrangeFox (update versi):</b> <b>Berkas</b> → ketuk zip paket versi baru → <b>Pasang Zip</b>
     → <b>Gesek untuk Menginstal</b> → <b>Pilihan → Mulai ulang → Pemulihan</b>.</p>

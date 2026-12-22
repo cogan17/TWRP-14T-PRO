@@ -356,6 +356,7 @@ Open them with the **gear icon** on the **Menu** tab.
 | **Backup** | Enable compression, Digest verification, Quick backup partitions | ✅ |
 | **Regional** | **Time Zone** → *(UTC +7) Bangkok, Hanoi, Jakarta*, **Use 24-hour clock**, **Language** | ✅ |
 | **About** | Version, device, credits | ✅ |
+| **About Us** | This build's maintainer, community and credits | ✅ |
 
 **Reset to defaults** only resets OrangeFox's own settings — the phone's data isn't touched.
 
@@ -367,6 +368,8 @@ A HyperOS update overwrites `vendor_boot`, so OrangeFox is gone afterwards — t
 2. [Go back to stock](#16-going-back-to-twrp-or-stock) — OTAs often fail while partitions are modified.
 3. Update from HyperOS **Settings**. **Don't wipe** — your data carries over.
 4. Install the OrangeFox **version matching the new HyperOS**. Not on Releases or Telegram yet? Wait, or stay on stock for now.
+
+Flashing a **full stock ROM from OrangeFox**? Since ofox-v1.10 OrangeFox installs itself into that new ROM and reports it on screen. **DWYOR** (at your own risk), not tested on a phone yet. If it says GAGAL (*failed*), the new ROM still starts, but without OrangeFox.
 
 > ⛔ Don't use OrangeFox's OTA menu for stock HyperOS. Don't restore Data from an older HyperOS version. Details: [Update HyperOS](../update-hos.en.md).
 

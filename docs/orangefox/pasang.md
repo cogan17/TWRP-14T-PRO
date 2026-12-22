@@ -37,7 +37,7 @@ Isi paket:
 2. [Masuk TWRP](../masuk-twrp.md) → **Install** → pilih zip itu → geser.
 3. Tunggu tulisan **Berhasil** → **Reboot → Recovery**.
 
-Zip mengecek HP & file, menulis OrangeFox ke `vendor_boot`, lalu memeriksa ulang. Kalau tidak cocok, **tidak ada yang ditulis**.
+Zip mengecek HP & file, mencadangkan `vendor_boot` stok ke `/sdcard/STOK-14TPro` (kalau masih stok), memasang OrangeFox di atas bagian Android milik HP sendiri, lalu memeriksa ulang. Karena itu zip (sejak ofox-v1.10) bisa untuk semua HyperOS stok; versi selain di judul rilis **DWYOR**. Kalau tidak cocok, **tidak ada yang ditulis**.
 
 ### Lewat PC (FASTBOOT)
 

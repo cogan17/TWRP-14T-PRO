@@ -37,15 +37,17 @@ Lanjut: [cara masuk TWRP →](masuk-twrp.md)
 
 **Tanpa PC — cara termudah (zip, sejak v1.4):**
 
-1. Di HP, buka **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** (atau [Telegram](https://t.me/coganTWRP)) → unduh **`PAKET-TWRP-rothko-<versi>.zip`**. Versinya harus **sama** dengan HyperOS-mu (*Setelan → Tentang ponsel*).
+1. Di HP, buka **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** (atau [Telegram](https://t.me/coganTWRP)) → unduh **`PAKET-TWRP-rothko-<versi>.zip`**. Sejak **v2.3** zip ini untuk semua versi HyperOS **stok**; versi selain yang tertulis di judul rilis **DWYOR**.
 2. [Masuk TWRP](masuk-twrp.md) → buka kunci dengan [pola](enkripsi-dan-pola.md).
 3. **Install** → buka folder `Download` → pilih zip itu → geser. **Tidak perlu diekstrak**, tidak perlu memilih partisi.
-4. Zip mengecek HP & file, menulis TWRP ke `vendor_boot`, lalu memeriksa ulang. Kalau ada yang tidak cocok, **tidak ada yang ditulis**.
+4. Zip mengecek HP & file, mencadangkan `vendor_boot` stok ke `/sdcard/STOK-14TPro` (kalau masih stok), memasang TWRP di atas bagian Android milik HP sendiri, lalu memeriksa ulang. Kalau ada yang tidak cocok, **tidak ada yang ditulis**.
 5. **Reboot → Recovery.**
 
 > ⚠️ Unduh hanya dari **Releases** atau **Telegram**, jangan dari tab *Actions* (file *artifact* di sana bukan untuk dipasang). Zip **v1.3 ke bawah** belum bisa di-flash di TWRP (muncul *Invalid zip file format*) — pakai cara Install Image di bawah.
 
-**Tanpa PC — cara Install Image:**
+> 💡 **Baru flash ROM stok di TWRP?** Flash zip ini juga **sebelum reboot**. Zip memasang TWRP ke slot yang akan dipakai ROM baru.
+
+**Tanpa PC — cara Install Image** (hanya kalau versi HyperOS-mu sama persis dengan nama file):
 
 1. Unduh **`TWRP-rothko-<versi>.img`** dari [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) atau [Telegram](https://t.me/coganTWRP).
 2. Di TWRP: **Install** → tombol **Install Image** → buka folder `Download` → pilih `TWRP-rothko-<versi>.img` (**bukan** `STOK-…`).

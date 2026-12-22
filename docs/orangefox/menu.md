@@ -69,7 +69,7 @@ Aturannya sama dengan TWRP: **Data** tidak berisi penyimpanan internal, restore 
 
 Di HP ini recovery tinggal di **`vendor_boot`** dengan susunan dua bagian seperti stok. Fitur OrangeFox yang **me-repack recovery** atau **menulis ke `boot`/`init_boot`** belum teruji dengan susunan itu dan bisa membuat recovery atau Android tidak bisa boot:
 
-- **Flash OrangeFox saat ini** dan **reflash OrangeFox otomatis setelah flash ROM** — disembunyikan di ofox-v1.0.
+- **Flash OrangeFox saat ini** dan **reflash OrangeFox otomatis setelah flash ROM** — disembunyikan di ofox-v1.0. Sejak ofox-v1.10 pemasangan ulang setelah flash ROM stok berjalan sendiri dengan cara yang aman untuk susunan ini.
 - **Fix recovery bootloop**, **Inject OrangeFox** — kalau muncul, jangan dipakai.
 - **Pasang Magisk / KernelSU dari recovery** (di *Lainnya*) — pasang root lewat [Root & Kernel](../root-dan-kernel.md) saja.
 - **Instal Ramdisk** dan **Flash ke kedua slot** di halaman Pasang Image, **Beralih slot** di Mulai ulang.

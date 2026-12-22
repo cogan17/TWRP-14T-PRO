@@ -39,15 +39,17 @@ Next: [how to enter TWRP →](masuk-twrp.en.md)
 
 **Without a PC — easiest (zip, since v1.4):**
 
-1. On the phone, open **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** (or [Telegram](https://t.me/coganTWRP)) → download **`PAKET-TWRP-rothko-<version>.zip`**. The version must **match** your HyperOS (*Settings → About phone*).
+1. On the phone, open **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** (or [Telegram](https://t.me/coganTWRP)) → download **`PAKET-TWRP-rothko-<version>.zip`**. Since **v2.3** this zip fits every **stock** HyperOS version; anything but the version in the release title is **DWYOR** (at your own risk).
 2. [Enter TWRP](masuk-twrp.en.md) → unlock with your [pattern](enkripsi-dan-pola.en.md).
 3. **Install** → open the `Download` folder → pick that zip → swipe. **No unzipping**, no partition to choose.
-4. The zip checks the phone and the file, writes TWRP to `vendor_boot`, then reads it back. If anything doesn't match, **nothing is written**.
+4. The zip checks the phone and the file, backs up a stock `vendor_boot` to `/sdcard/STOK-14TPro` (if it is still stock), installs TWRP on top of the phone's own Android part, then reads it back. If anything doesn't match, **nothing is written**.
 5. **Reboot → Recovery.**
 
 > ⚠️ Download only from **Releases** or **Telegram**, not from the *Actions* tab (the *artifact* files there are not for installing). Zips from **v1.3 and older** can't be flashed in TWRP (*Invalid zip file format*) — use Install Image below.
 
-**Without a PC — Install Image:**
+> 💡 **Just flashed a stock ROM in TWRP?** Flash this zip too **before rebooting**. It installs TWRP into the slot the new ROM will use.
+
+**Without a PC — Install Image** (only if your HyperOS version is exactly the one in the file name):
 
 1. Download **`TWRP-rothko-<version>.img`** from [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) or [Telegram](https://t.me/coganTWRP).
 2. In TWRP: **Install** → **Install Image** button → open the `Download` folder → pick `TWRP-rothko-<version>.img` (**not** `STOK-…`).
