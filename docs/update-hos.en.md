@@ -57,7 +57,8 @@ fastboot reboot
 (Use `boot_a` instead if the spare slot was A.) The phone returns to the new stock version without root; your data is safe.
 
 **After the update**
-- **TWRP/OrangeFox are gone**: the new slot's `vendor_boot` is stock. Install the version **built for the new firmware** (see the release title). Never install an older image.
+- **TWRP/OrangeFox are gone**: the new slot's `vendor_boot` is stock. Install it again through **FASTBOOT** with the package **built for the new firmware** (see the release title). Never use the `.bat` files or `.img` of an older version.
+- **Flashing a full stock ROM from recovery** (not from Settings): OrangeFox (since ofox-v1.10) installs itself into the new ROM; in TWRP (since v2.3) flash the package zip after the ROM, before rebooting. **DWYOR** (at your own risk), not tested on a phone yet.
 - The `STOK-vendor_boot` file from an older package is **not stock any more** either. Use the one from the release matching the new firmware.
 
 ---

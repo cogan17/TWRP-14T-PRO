@@ -57,7 +57,8 @@ fastboot reboot
 (`boot_b` diganti `boot_a` kalau slot cadangan tadi A.) HP kembali ke stok versi baru tanpa root, dan data aman.
 
 **Setelah update**
-- **TWRP/OrangeFox hilang**, karena `vendor_boot` slot baru berisi stok. Pasang versi yang **sesuai firmware baru** (lihat judul rilis). Jangan memasang image versi lama.
+- **TWRP/OrangeFox hilang**, karena `vendor_boot` slot baru berisi stok. Pasang lagi lewat **FASTBOOT** dengan paket yang **sesuai firmware baru** (lihat judul rilis). Jangan memasang `.bat` atau `.img` versi lama.
+- **Flash ROM stok penuh dari recovery** (bukan dari Setelan): OrangeFox (sejak ofox-v1.10) memasang dirinya ke ROM baru; di TWRP (sejak v2.3) flash zip paketnya setelah ROM, sebelum reboot. **DWYOR**, belum diuji di HP.
 - File `STOK-vendor_boot` dari paket lama juga **bukan stok lagi**. Pakai dari rilis yang sesuai firmware baru.
 
 ---
