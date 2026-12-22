@@ -26,23 +26,13 @@
   <b>💬 Community:</b> <a href="https://t.me/coganTWRP"><b>Telegram</b></a> · <a href="https://www.facebook.com/groups/2221961848351895/"><b>Facebook</b></a>
 </p>
 
+> [!WARNING]
+> **Stock HyperOS only, with exactly the firmware version in the release title** (e.g. `OS3.0.302.0.WNNIDXM`; *Settings → About phone* shows `3.0.302.0.WNNIDXM`, sometimes with a suffix such as `.C07`). Other versions and **custom ROMs** can **bootloop**. [Why?](docs/tanya-jawab.en.md#download-and-install) · [Return to stock](docs/kembali-ke-stok.en.md)
+
 > [!CAUTION]
-> **Understand the risks before using recovery.** Mistakes during flashing, wiping, or restoring can cause data loss or leave the device unusable. Keep important backups outside the device and read [how to return to stock](docs/kembali-ke-stok.en.md). You decide which actions to perform in TWRP; the maintainer/developer accepts no responsibility for resulting damage or data loss.
+> **Know the risks.** A wrong flash, wipe or restore can lose data or leave the phone unusable. Keep important backups off the phone. Every action in recovery is your decision; the maintainer/developer accepts no responsibility for damage or data loss.
 >
 > **IF YOU DON'T LIKE SOMEONE ELSE'S WORK, THERE IS NO NEED TO MOCK IT, LET ALONE INSULT IT. RESPECT EACH OTHER!**
-
-> [!IMPORTANT]
-> **DWYOR — Do With Your Own Risk:** in OrangeFox (from ofox-v1.9), **restoring an Internal Storage backup hasn't been tested on a phone yet**. Restoring it rewrites photos, Download and other files on the phone. If you restore anyway, keep a copy of important files on a PC as well and make sure **Skip wipe when restoring Storage** in the backup settings is on ([OrangeFox User Manual chapter 9](docs/orangefox/buku-manual.en.md#internal-storage-backup-from-ofox-v19)).
-
-> [!WARNING]
-> **Stock HyperOS `OS3.0.302.0.WNNIDXM` (v1.8–v1.9 and ofox-v1.2–v1.3) or `OS3.0.301.0.WNNIDXM` (v1.7 and ofox-v1.1) only.** *Settings → About phone* shows e.g. `3.0.302.0.WNNIDXM`, sometimes with a suffix such as `.C07`. Other versions and **custom ROMs** (e.g. ROMs based on the Vietnamese ROM) are **not supported**.
->
-> The TWRP/OrangeFox images here are **not generic images** like a GKI `boot.img`. Besides recovery, `vendor_boot` holds Android's boot modules and files, copied **exactly** from that stock ROM version. On another ROM or version, recovery may still open, but Android can **bootloop**.
->
-> Every release title names its firmware — match it to your phone. Already installed it on another ROM? Restore `vendor_boot` from your own ROM's backup; the `STOK-…` file in the package only fits the firmware in its name.
-
-> [!TIP]
-> A patched kernel with integrated **SUSFS** and additional features is available. [Check it out](https://github.com/cogan17/Cogan-Kernel).
 
 ---
 
@@ -65,6 +55,8 @@
 ### 🦊 OrangeFox
 
 A second recovery for this phone: OrangeFox, with a new look, a full file manager and KernelSU module management. It can be swapped with TWRP at any time. **[OrangeFox guide →](docs/orangefox/README.en.md)** · **[📘 Complete Manual →](docs/orangefox/buku-manual.en.md)**
+
+⚠️ **DWYOR:** restoring an **Internal Storage** backup (from ofox-v1.9) hasn't been tested on a phone yet. Keep a copy of important files on a PC too ([Manual chapter 9](docs/orangefox/buku-manual.en.md#internal-storage-backup-from-ofox-v19)).
 
 ---
 
@@ -93,6 +85,10 @@ A second recovery for this phone: OrangeFox, with a new look, a full file manage
 - ✅ Backup / restore, fastbootd, MTP
 
 </details>
+
+<p align="center">
+  🧩 A kernel with <b>SUSFS</b> and more for this phone: <a href="https://github.com/cogan17/Cogan-Kernel"><b>Cogan-Kernel</b></a>
+</p>
 
 ---
 

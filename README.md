@@ -26,23 +26,13 @@
   <b>💬 Komunitas:</b> <a href="https://t.me/coganTWRP"><b>Telegram</b></a> · <a href="https://www.facebook.com/groups/2221961848351895/"><b>Facebook</b></a>
 </p>
 
+> [!WARNING]
+> **Hanya untuk ROM stok HyperOS dengan versi firmware yang sama persis dengan judul rilis** (mis. `OS3.0.302.0.WNNIDXM`; di *Setelan → Tentang ponsel* tertulis `3.0.302.0.WNNIDXM`, kadang dengan akhiran seperti `.C07`). Versi lain dan **custom ROM** bisa **bootloop**. [Kenapa?](docs/tanya-jawab.md#unduh-dan-pasang) · [Kembali ke stok](docs/kembali-ke-stok.md)
+
 > [!CAUTION]
-> **Kenali risikonya sebelum menggunakan recovery.** Kesalahan saat flashing, wipe, atau restore dapat menyebabkan kehilangan data hingga perangkat tidak dapat digunakan. Simpan cadangan data penting di luar perangkat dan pelajari [cara kembali ke stok](docs/kembali-ke-stok.md). Keputusan menjalankan setiap tindakan di TWRP ada di tanganmu; maintainer/developer tidak menanggung kerusakan atau kehilangan data yang timbul.
+> **Kenali risikonya.** Salah flash, wipe, atau restore bisa menghilangkan data hingga HP tidak bisa dipakai. Simpan cadangan penting di luar HP. Setiap tindakan di recovery adalah keputusanmu; maintainer/developer tidak menanggung kerusakan atau kehilangan data.
 >
 > **JIKA KALIAN TIDAK SUKA DENGAN KARYA ORANG LAIN TIDAK PERLU MENGEJEK APALAGI MENGHINA, HARGAI SATU SAMA LAIN!**
-
-> [!IMPORTANT]
-> **DWYOR — Do With Your Own Risk:** di OrangeFox (sejak ofox-v1.9), **memulihkan (restore) backup Penyimpanan Internal belum diuji di HP**. Memulihkannya menulis ulang file foto, Download, dan lainnya di HP. Kalau tetap mau memulihkan, simpan juga salinan file penting di PC dan pastikan **Lewati penghapusan saat memulihkan Penyimpanan** di pengaturan cadangan menyala ([Buku Manual OrangeFox bab 9](docs/orangefox/buku-manual.md#backup-penyimpanan-internal-sejak-ofox-v19)).
-
-> [!WARNING]
-> **Hanya untuk ROM stok HyperOS `OS3.0.302.0.WNNIDXM` (v1.8–v1.9 dan ofox-v1.2–v1.3) atau `OS3.0.301.0.WNNIDXM` (v1.7 dan ofox-v1.1).** Di *Setelan → Tentang ponsel* tertulis mis. `3.0.302.0.WNNIDXM`, kadang dengan akhiran seperti `.C07`. Versi lain dan **custom ROM** (mis. ROM berbasis ROM Vietnam) **tidak didukung**.
->
-> Image TWRP/OrangeFox di sini **bukan image generik** seperti `boot.img` GKI. Selain recovery, `vendor_boot` berisi modul dan file boot Android yang disalin **persis** dari ROM stok versi itu. Di ROM atau versi lain, recovery mungkin tetap terbuka, tapi Android bisa **bootloop**.
->
-> Versi firmware selalu tertulis di judul tiap rilis — samakan dengan HP-mu. Terlanjur memasang di ROM lain? Kembalikan `vendor_boot` dari backup ROM-mu sendiri; file `STOK-…` di paket hanya cocok untuk firmware yang tertulis di namanya.
-
-> [!TIP]
-> Sudah tersedia kernel patch yang terintegrasi dengan **SUSFS** dan beberapa fitur lainnya. [Cek di sini](https://github.com/cogan17/Cogan-Kernel).
 
 ---
 
@@ -65,6 +55,8 @@
 ### 🦊 OrangeFox
 
 Varian kedua untuk HP ini: OrangeFox dengan tampilan baru, file manager lengkap, dan manajemen modul KernelSU. Bisa dipasang bergantian dengan TWRP. **[Panduan OrangeFox →](docs/orangefox/README.md)** · **[📘 Buku Manual →](docs/orangefox/buku-manual.md)**
+
+⚠️ **DWYOR:** memulihkan (restore) backup **Penyimpanan Internal** (sejak ofox-v1.9) belum diuji di HP. Simpan juga salinan file penting di PC ([Buku Manual bab 9](docs/orangefox/buku-manual.md#backup-penyimpanan-internal-sejak-ofox-v19)).
 
 ---
 
@@ -93,6 +85,10 @@ Varian kedua untuk HP ini: OrangeFox dengan tampilan baru, file manager lengkap,
 - ✅ Backup / restore, fastbootd, MTP
 
 </details>
+
+<p align="center">
+  🧩 Kernel dengan <b>SUSFS</b> dan fitur lainnya untuk HP ini: <a href="https://github.com/cogan17/Cogan-Kernel"><b>Cogan-Kernel</b></a>
+</p>
 
 ---
 
