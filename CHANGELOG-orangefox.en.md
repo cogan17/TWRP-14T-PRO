@@ -4,6 +4,17 @@
 
 The top version = the latest one. Every version's package is on [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) (tags `ofox-…`) and is also shared on [Telegram](https://t.me/coganTWRP). TWRP release notes: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## ofox-v1.10 — 22 Dec 2026
+
+### ✨ What's new
+- **The package zip is now universal** for every **stock** HyperOS version of the Xiaomi 14T Pro (rothko). It replaces only the recovery part; the Android part (kernel modules) comes from the phone's own `vendor_boot`. ⚠️ Tested on OS3.0.302.0.WNNIDXM; other versions are **DWYOR** (at your own risk), including unlocking encryption with a pattern or PIN. Custom ROMs aren't supported.
+- **OrangeFox stays after you flash a stock ROM in OrangeFox:** it installs itself into the new ROM's slot, on top of that ROM's own Android part. Updates from HyperOS **Settings** don't go through recovery, so after those OrangeFox still has to be installed again.
+- **Automatic stock backup:** if `vendor_boot` is still stock, a copy is saved to `/sdcard/STOK-14TPro` first. If storage is still locked, the install stops without writing anything.
+- An **About Us** page with the Cogan17 emblem: *Settings → About Us*.
+
+### 🔧 What's fixed
+- The `.bat` files and the `.img` are still **only for HyperOS OS3.0.302.0.WNNIDXM**: in FASTBOOT a PC can't read the phone's `vendor_boot`.
+
 ## ofox-v1.9 — 21 Dec 2026
 
 ### ✨ What's new

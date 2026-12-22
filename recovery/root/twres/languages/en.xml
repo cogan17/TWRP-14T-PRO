@@ -390,6 +390,11 @@
 		<string name="sel_lang_btn">Select Language</string>
 		<string name="set_language_btn">Set Language</string>
 		<string name="advanced_hdr">Advanced</string>
+		<string name="about_us_hdr">About Us</string>
+		<string name="about_us_role">Recovery maintainer, Xiaomi 14T Pro (rothko)</string>
+		<string name="about_us_community">Community</string>
+		<string name="about_us_credits">Credits</string>
+		<string name="about_us_tree">Original device tree</string>
 		<string name="copy_log_confirm">Copy Log to SD card?</string>
 		<string name="copying_log" version="2">Copying Logs to SD card...</string>
 		<string name="copy_log_complete" version="2">Logs Copy Complete</string>

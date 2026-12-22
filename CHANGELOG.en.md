@@ -4,6 +4,17 @@
 
 The top version = the latest one. Every version's package is on [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) and is also shared on [Telegram](https://t.me/coganTWRP).
 
+## v2.3 — 22 Dec 2026
+
+### ✨ What's new
+- **The package zip is now universal** for every **stock** HyperOS version of the Xiaomi 14T Pro (rothko). It replaces only the recovery part; the Android part (kernel modules) comes from the phone's own `vendor_boot`. ⚠️ Tested on OS3.0.302.0.WNNIDXM; other versions are **DWYOR** (at your own risk), including unlocking encryption with a pattern or PIN. Custom ROMs aren't supported.
+- **After flashing a stock ROM in recovery**, flash this zip too before rebooting: the recovery goes into the slot the new ROM will use.
+- **Automatic stock backup:** if `vendor_boot` is still stock, a copy is saved to `/sdcard/STOK-14TPro` first. If storage is still locked, the zip stops without writing anything.
+- An **About Us** page with the Cogan17 emblem: *Advanced → About Us*.
+
+### 🔧 What's fixed
+- The `.bat` files and the `.img` are still **only for HyperOS OS3.0.302.0.WNNIDXM**: in FASTBOOT a PC can't read the phone's `vendor_boot`.
+
 ## v2.2 — 16 Dec 2026
 
 ### ✨ What's new
