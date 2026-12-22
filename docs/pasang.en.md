@@ -21,6 +21,21 @@ Install TWRP on the Xiaomi 14T Pro (rothko) with **platform-tools** and the read
 
 ## Steps
 
+### Pick the package for your region
+
+A first install from a PC uses the package whose name is **exactly** the version in *Settings → About phone* (shown there without `OS`, e.g. `3.0.304.0.WNNMIXM`):
+
+| Region | Package for HyperOS | Status |
+|---|---|---|
+| Indonesia | `OS3.0.302.0.WNNIDXM` | Reference version |
+| Global | `OS3.0.304.0.WNNMIXM` | Not tested on a phone, **DWYOR** |
+| Europe (EEA) | `OS3.0.307.0.WNNEUXM` | Not tested on a phone, **DWYOR** |
+| Russia | `OS3.0.303.0.WNNRUXM` | Not tested on a phone, **DWYOR** |
+| Turkey | `OS3.0.302.0.WNNTRXM` | Not tested on a phone, **DWYOR** |
+| Taiwan | `OS3.0.302.0.WNNTWXM` | Not tested on a phone, **DWYOR** |
+
+Your version isn't listed? Update HyperOS to the version in the table first. Never use another region's or version's package from a PC: Android can bootloop.
+
 1. **Download the package** (see [how to download](#how-to-download-the-package) below), then **extract everything** into the `platform-tools` folder (overwrite if asked).
 2. Turn the phone off. Hold **Power + Volume Down** until **FASTBOOT** appears.
 3. Connect the phone to the PC with the cable.

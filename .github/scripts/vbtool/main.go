@@ -360,7 +360,23 @@ func (a *avb) digest(d []byte) []byte {
 	return h.Sum(nil)
 }
 
-var fpRe = regexp.MustCompile(`mt6989.*/(OS[0-9]+(?:\.[0-9]+){2,4}\.[A-Z0-9]+):user/release-keys$`)
+var fpRe = regexp.MustCompile(`mt6989.*/((?:OS|V)[0-9]+(?:\.[0-9]+){2,4}\.[A-Z0-9]+):user/release-keys$`)
+
+// hyperos reads the version out of a stock fingerprint, as Settings shows it; "" = not Xiaomi's.
+// HyperOS 1 builds still carry MIUI numbering there: V816.0.11.0.UNNEUXM is OS1.0.11.0.UNNEUXM.
+func hyperos(print string) string {
+	m := fpRe.FindStringSubmatch(print)
+	if m == nil {
+		return ""
+	}
+	if rest, ok := strings.CutPrefix(m[1], "V816."); ok {
+		return "OS1." + rest
+	}
+	if strings.HasPrefix(m[1], "V") {
+		return ""
+	}
+	return m[1]
+}
 
 // inspect: kind is STOK (untouched Xiaomi image) or RECOVERY (TWRP/OrangeFox in the stock layout).
 // Anything else is an error: we only build on something we understand.
@@ -375,9 +391,8 @@ func inspect(im *image) (kind, version string, err error) {
 	if !bytes.Equal(a.digest(im.raw), a.dig) {
 		return "", "", errors.New("isi vendor_boot tidak sama dengan hash-nya (rusak atau diubah alat lain)")
 	}
-	version = "tidak-diketahui"
-	if m := fpRe.FindStringSubmatch(a.print); m != nil {
-		version = m[1]
+	if version = hyperos(a.print); version == "" {
+		version = "tidak-diketahui"
 	}
 	rec, err := unpack(im.frags[1].data)
 	if err != nil {

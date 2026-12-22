@@ -41,6 +41,8 @@ The zip checks the phone and the file, backs up a stock `vendor_boot` to `/sdcar
 
 ### From a PC (FASTBOOT)
 
+Use the package for your region and HyperOS version: [region table](../pasang.en.md#pick-the-package-for-your-region).
+
 1. Extract the package into the **platform-tools** folder.
 2. Power off → hold **Power + Volume Down** until **FASTBOOT** → plug in the cable.
 3. Double-click **`1-PASANG-ORANGEFOX.bat`** → follow the prompts. If the HyperOS version it shows matches your phone, type **Y** and press Enter.

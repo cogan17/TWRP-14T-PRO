@@ -41,6 +41,8 @@ Zip mengecek HP & file, mencadangkan `vendor_boot` stok ke `/sdcard/STOK-14TPro`
 
 ### Lewat PC (FASTBOOT)
 
+Pakai paket yang sesuai region dan versi HyperOS-mu: [tabel region](../pasang.md#pilih-paket-sesuai-region).
+
 1. Ekstrak paket ke folder **platform-tools**.
 2. Matikan HP → tahan **Power + Volume Bawah** sampai **FASTBOOT** → sambungkan kabel.
 3. Klik dua kali **`1-PASANG-ORANGEFOX.bat`** → ikuti petunjuk. Kalau versi HyperOS yang ditampilkan sama dengan HP-mu, ketik **Y** lalu Enter.

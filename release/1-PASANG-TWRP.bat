@@ -8,6 +8,7 @@ echo.
 echo  ==================================================
 echo   PASANG TWRP - Xiaomi 14T Pro / rothko
 echo   Untuk firmware @VERSION@
+echo   @KET@
 echo  ==================================================
 echo.
 echo  Data di HP TIDAK dihapus. Kalau ada masalah atau HP bootloop,
