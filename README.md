@@ -27,7 +27,7 @@
 </p>
 
 > [!WARNING]
-> **Hanya untuk ROM stok HyperOS.** Zip paket yang di-flash dari **TWRP/OrangeFox** bisa untuk semua versi (sejak v2.3 dan ofox-v1.10; selain versi di judul rilis: **DWYOR**). File **`.bat` dan `.img`** hanya untuk versi yang **sama persis** dengan judul rilis (mis. `OS3.0.302.0.WNNIDXM`; di *Setelan → Tentang ponsel* tertulis `3.0.302.0.WNNIDXM`, kadang dengan akhiran seperti `.C07`). Salah versi atau **custom ROM** bisa **bootloop**. [Kenapa?](docs/tanya-jawab.md#unduh-dan-pasang) · [Kembali ke stok](docs/kembali-ke-stok.md)
+> **Hanya untuk ROM stok HyperOS.** Zip paket yang di-flash dari **TWRP/OrangeFox** bisa untuk semua versi (sejak v2.3 dan ofox-v1.10; selain versi di judul rilis: **DWYOR**). File **`.bat` dan `.img`** hanya untuk versi yang **sama persis** dengan nama paketnya; tersedia untuk [Indonesia dan 5 region lain](docs/pasang.md#pilih-paket-sesuai-region) (mis. `OS3.0.302.0.WNNIDXM`; di *Setelan → Tentang ponsel* tertulis `3.0.302.0.WNNIDXM`, kadang dengan akhiran seperti `.C07`). Salah versi atau **custom ROM** bisa **bootloop**. [Kenapa?](docs/tanya-jawab.md#unduh-dan-pasang) · [Kembali ke stok](docs/kembali-ke-stok.md)
 
 > [!CAUTION]
 > **Kenali risikonya.** Salah flash, wipe, atau restore bisa menghilangkan data hingga HP tidak bisa dipakai. Simpan cadangan penting di luar HP. Setiap tindakan di recovery adalah keputusanmu; maintainer/developer tidak menanggung kerusakan atau kehilangan data.

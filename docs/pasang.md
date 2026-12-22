@@ -19,6 +19,21 @@ Memasang TWRP ke Xiaomi 14T Pro (rothko) lewat **platform-tools** dan skrip `.ba
 
 ## Langkah
 
+### Pilih paket sesuai region
+
+Pemasangan pertama lewat PC memakai paket yang namanya **sama persis** dengan versi di *Setelan → Tentang ponsel* (tertulis tanpa `OS`, mis. `3.0.304.0.WNNMIXM`):
+
+| Region | Paket untuk HyperOS | Status |
+|---|---|---|
+| Indonesia | `OS3.0.302.0.WNNIDXM` | Versi acuan |
+| Global | `OS3.0.304.0.WNNMIXM` | Belum diuji di HP, **DWYOR** |
+| Eropa (EEA) | `OS3.0.307.0.WNNEUXM` | Belum diuji di HP, **DWYOR** |
+| Rusia | `OS3.0.303.0.WNNRUXM` | Belum diuji di HP, **DWYOR** |
+| Turki | `OS3.0.302.0.WNNTRXM` | Belum diuji di HP, **DWYOR** |
+| Taiwan | `OS3.0.302.0.WNNTWXM` | Belum diuji di HP, **DWYOR** |
+
+Versimu tidak ada? Update HyperOS dulu ke versi di tabel. Jangan memakai paket region atau versi lain lewat PC: Android bisa bootloop.
+
 1. **Unduh paket** TWRP (lihat [cara unduh](#cara-unduh-paket) di bawah), lalu **ekstrak semua isinya** ke dalam folder `platform-tools` (timpa kalau ada yang sama).
 2. Matikan HP. Tahan **Power + Volume Bawah** sampai muncul tulisan **FASTBOOT**.
 3. Sambungkan HP ke komputer dengan kabel.

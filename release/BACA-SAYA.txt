@@ -1,5 +1,6 @@
 TWRP untuk Xiaomi 14T Pro (rothko)
 Firmware: @VERSION@
+@KET@
 ==================================================
 
 ISI PAKET
@@ -26,7 +27,7 @@ VERSI HYPEROS LAIN
     HyperOS stok 14T Pro: bagian Android diambil dari HP sendiri.
     vendor_boot stok dicadangkan dulu ke penyimpanan internal, folder
     STOK-14TPro. Salin ke PC: itu jalan kembali untuk versi HyperOS-mu.
-    Diuji di @VERSION@; versi lain DWYOR (risiko sendiri).
+    Versi acuan @ACUAN@; versi lain DWYOR (risiko sendiri).
 
 CARA MEMASANG
   1. Salin SEMUA file paket ini ke folder platform-tools
