@@ -9,11 +9,12 @@ Versi teratas = versi terbaru. Paket tiap versi ada di [Releases](https://github
 ### ✨ Baru
 - **Paket untuk 5 region lain:** Global, Eropa (EEA), Rusia, Turki dan Taiwan, di samping Indonesia. Tiap paket berisi `vendor_boot` stok region itu sendiri, jadi bisa dipasang pertama kali lewat PC tanpa recovery. ⚠️ **DWYOR:** hanya paket Indonesia yang diuji di HP.
 - **Zip paket kini universal** untuk semua versi HyperOS **stok** Xiaomi 14T Pro (rothko). Zip hanya mengganti bagian recovery; bagian Android (modul kernel) diambil dari `vendor_boot` HP sendiri. ⚠️ Diuji di OS3.0.302.0.WNNIDXM; versi lain **DWYOR**, termasuk membuka enkripsi dengan pola/PIN. Custom ROM tidak didukung.
-- **OrangeFox bertahan setelah flash ROM stok di OrangeFox:** ia memasang dirinya ke slot ROM baru, dengan bagian Android milik ROM itu. Update lewat **Setelan** HyperOS tidak melewati recovery, jadi setelahnya OrangeFox tetap perlu dipasang lagi.
+- **OrangeFox bertahan setelah flash ROM stok di OrangeFox:** ia memasang dirinya ke slot ROM baru, dengan bagian Android milik ROM itu. Update lewat **Setelan** HyperOS tidak melewati recovery, jadi setelahnya OrangeFox tetap perlu dipasang lagi. ⚠️ Belum diuji di HP, **DWYOR**.
 - **Cadangan stok otomatis:** kalau `vendor_boot` masih stok, salinannya disimpan dulu ke `/sdcard/STOK-14TPro`. Kalau penyimpanan masih terkunci, pemasangan berhenti tanpa menulis apa pun.
 - Halaman **Tentang Kami** dengan lambang Cogan17: *Pengaturan → Tentang Kami*.
 
 ### 🔧 Perbaikan
+- Halaman **Tentang**: tulisan `& amp;` kini tampil sebagai `&`.
 - File `.bat` dan `.img` tetap **hanya untuk versi HyperOS di nama paketnya**: di FASTBOOT, PC tidak bisa membaca `vendor_boot` HP.
 
 ## ofox-v1.9 — 21 Des 2026
