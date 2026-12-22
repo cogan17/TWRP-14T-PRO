@@ -25,7 +25,7 @@ Pemasangan pertama lewat PC memakai paket yang namanya **sama persis** dengan ve
 
 | Region | Paket untuk HyperOS | Status |
 |---|---|---|
-| Indonesia | `OS3.0.302.0.WNNIDXM` | Versi acuan |
+| Indonesia | `OS3.0.302.0.WNNIDXM` | ✅ Diuji di HP |
 | Global | `OS3.0.304.0.WNNMIXM` | Belum diuji di HP, **DWYOR** |
 | Eropa (EEA) | `OS3.0.307.0.WNNEUXM` | Belum diuji di HP, **DWYOR** |
 | Rusia | `OS3.0.303.0.WNNRUXM` | Belum diuji di HP, **DWYOR** |
