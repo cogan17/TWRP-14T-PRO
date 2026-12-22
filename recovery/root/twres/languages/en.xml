@@ -273,6 +273,11 @@
 		<string name="kb_vibration">Keyboard Vibration:</string>
 		<string name="act_vibration">Action Vibration:</string>
 		<string name="advanced_hdr">Advanced</string>
+		<string name="about_us_hdr">About Us</string>
+		<string name="about_us_role">Recovery maintainer, Xiaomi 14T Pro (rothko)</string>
+		<string name="about_us_community">Community</string>
+		<string name="about_us_credits">Credits</string>
+		<string name="about_us_tree">Original device tree</string>
 		<string name="copy_log_confirm">Copy Log to SD Card</string>
 		<string name="copying_log">Copying Log to SD Card...</string>
 		<string name="copy_log_complete">Log copied</string>
