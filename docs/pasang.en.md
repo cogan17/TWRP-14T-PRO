@@ -27,7 +27,7 @@ A first install from a PC uses the package whose name is **exactly** the version
 
 | Region | Package for HyperOS | Status |
 |---|---|---|
-| Indonesia | `OS3.0.302.0.WNNIDXM` | Reference version |
+| Indonesia | `OS3.0.302.0.WNNIDXM` | ✅ Tested on a phone |
 | Global | `OS3.0.304.0.WNNMIXM` | Not tested on a phone, **DWYOR** |
 | Europe (EEA) | `OS3.0.307.0.WNNEUXM` | Not tested on a phone, **DWYOR** |
 | Russia | `OS3.0.303.0.WNNRUXM` | Not tested on a phone, **DWYOR** |
