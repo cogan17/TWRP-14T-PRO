@@ -10,6 +10,8 @@ Common questions, from real experience on this phone.
 
 **Which file do I download?** From **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** or **[Telegram](https://t.me/coganTWRP)**, the version that **matches your HyperOS**. Not from the *Actions* tab — the *artifacts* there are for testing, not for installing.
 
+**Why only one HyperOS version?** The TWRP/OrangeFox images here are **not generic images** like a GKI `boot.img`. Besides recovery, `vendor_boot` holds Android's boot modules and files, copied **exactly** from that stock ROM version. On another ROM or version recovery may still open, but Android can **bootloop**. Every release title names its firmware. Already installed it on another ROM? Restore `vendor_boot` from your own ROM's backup; the `STOK-…` file in the package only fits the firmware in its name. Custom ROMs (e.g. based on the Vietnamese ROM) are not supported.
+
 **`TWRP-…` vs `STOK-…`?** `TWRP-…` installs TWRP. `STOK-…` (*stock*) **removes** TWRP and goes back to Xiaomi's original. Both go to `vendor_boot`, so don't mix them up.
 
 **The package zip is refused: *Invalid zip file format*.** Zips from v1.3 and older are for a PC only. Since **v1.4** the package zip can be flashed straight in TWRP. Use the latest version, or **Install Image** with the `TWRP-…` file.
