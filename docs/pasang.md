@@ -32,7 +32,7 @@ Pemasangan pertama lewat PC memakai paket yang namanya **sama persis** dengan ve
 | Turki | `OS3.0.302.0.WNNTRXM` | Belum diuji di HP, **DWYOR** |
 | Taiwan | `OS3.0.302.0.WNNTWXM` | Belum diuji di HP, **DWYOR** |
 
-Versimu tidak ada? Update HyperOS dulu ke versi di tabel. Jangan memakai paket region atau versi lain lewat PC: Android bisa bootloop.
+Versimu lebih lama? Update HyperOS dulu ke versi di tabel. Lebih baru? Tunggu paketnya. Jangan memakai paket region atau versi lain lewat PC: Android bisa bootloop.
 
 1. **Unduh paket** TWRP (lihat [cara unduh](#cara-unduh-paket) di bawah), lalu **ekstrak semua isinya** ke dalam folder `platform-tools` (timpa kalau ada yang sama).
 2. Matikan HP. Tahan **Power + Volume Bawah** sampai muncul tulisan **FASTBOOT**.

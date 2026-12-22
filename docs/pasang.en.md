@@ -34,7 +34,7 @@ A first install from a PC uses the package whose name is **exactly** the version
 | Turkey | `OS3.0.302.0.WNNTRXM` | Not tested on a phone, **DWYOR** |
 | Taiwan | `OS3.0.302.0.WNNTWXM` | Not tested on a phone, **DWYOR** |
 
-Your version isn't listed? Update HyperOS to the version in the table first. Never use another region's or version's package from a PC: Android can bootloop.
+Is yours older? Update HyperOS to the version in the table first. Newer? Wait for its package. Never use another region's or version's package from a PC: Android can bootloop.
 
 1. **Download the package** (see [how to download](#how-to-download-the-package) below), then **extract everything** into the `platform-tools` folder (overwrite if asked).
 2. Turn the phone off. Hold **Power + Volume Down** until **FASTBOOT** appears.
