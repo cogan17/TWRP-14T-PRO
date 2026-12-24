@@ -4,7 +4,7 @@
 
 Versi teratas = versi terbaru. Paket tiap versi ada di [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) (tag `ofox-…`) dan juga dibagikan lewat [Telegram](https://t.me/coganTWRP). Catatan rilis TWRP: [CHANGELOG.md](CHANGELOG.md).
 
-## ofox-v1.10 — 22 Des 2026
+## ofox-v1.10 — 24 Des 2026
 
 ### ✨ Baru
 - **Paket untuk 5 region lain:** Global, Eropa (EEA), Rusia, Turki dan Taiwan, di samping Indonesia. Tiap paket berisi `vendor_boot` stok region itu sendiri, jadi bisa dipasang pertama kali lewat PC tanpa recovery. ⚠️ **DWYOR:** hanya paket Indonesia yang diuji di HP.

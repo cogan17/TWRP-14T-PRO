@@ -4,7 +4,7 @@
 
 The top version = the latest one. Every version's package is on [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) and is also shared on [Telegram](https://t.me/coganTWRP).
 
-## v2.3 — 22 Dec 2026
+## v2.3 — 24 Dec 2026
 
 ### ✨ What's new
 - **Packages for 5 more regions:** Global, Europe (EEA), Russia, Turkey and Taiwan, next to Indonesia. Each one carries that region's own stock `vendor_boot`, so it can be installed for the first time from a PC, without a recovery. ⚠️ **DWYOR** (at your own risk): only the Indonesian package is tested on a phone.
