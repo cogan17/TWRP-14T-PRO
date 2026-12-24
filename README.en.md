@@ -1,7 +1,7 @@
 <h1 align="center">TWRP · Xiaomi 14T Pro</h1>
 
 <p align="center">
-  <img src="recovery/root/twres/images/cogan17.png" alt="Cogan17" width="160"/>
+  <img src="https://raw.githubusercontent.com/cogan17/TWRP-14T-PRO/twrp-14.1_a16/recovery/root/twres/images/cogan17.png" alt="Cogan17" width="160"/>
 </p>
 
 <p align="center">
