@@ -1,0 +1,8 @@
+# Stock firmware that gets its own TWRP/OrangeFox package besides the one of .github/firmware.env (job
+# "region" of verify-image.yml): same recovery, on that ROM's own Android part. Codes = the job's matrix.
+# code  region (ID)  region (EN)  version  sha256 of its vendor_boot  official recovery ROM (path on Xiaomi's servers)
+MIXM Global Global OS3.0.304.0.WNNMIXM 0732a899b7f1bb3de693a7427c9a8c78ffcbf48db0c8040d5338e9e1ef589d60 rothko_global-ota_full-OS3.0.304.0.WNNMIXM-user-16.0-1d0be3fc4a.zip
+EUXM Eropa(EEA) Europe(EEA) OS3.0.307.0.WNNEUXM 36d028d662ea54bbf5de37dfd2c24b61f1af73ff0eade7504880f6d3969705d2 rothko_eea_global-ota_full-OS3.0.307.0.WNNEUXM-user-16.0-2a282bbae7.zip
+RUXM Rusia Russia OS3.0.303.0.WNNRUXM 1ca8dbe2e7c25640df3f31a36aece958bfb73c893e009584a6ee086a0e0c4ed8 rothko_ru_global-ota_full-OS3.0.303.0.WNNRUXM-user-16.0-e6d8dd149d.zip
+TRXM Turki Turkey OS3.0.302.0.WNNTRXM 2893f9ec8d66724118eb93afc9615e508de628c13d7f63811810c1d2a97189ef rothko_tr_global-ota_full-OS3.0.302.0.WNNTRXM-user-16.0-9f63e65e88.zip
+TWXM Taiwan Taiwan OS3.0.302.0.WNNTWXM 40934de4bc9c991eb5d5d12a748661a3d97f6010b4b7f4d71575761d36051f84 rothko_tw_global-ota_full-OS3.0.302.0.WNNTWXM-user-16.0-8a28b629bd.zip

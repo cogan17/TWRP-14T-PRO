@@ -3953,6 +3953,10 @@
 
 			<listbox style="advanced_listbox">
 				<placement x="%indent%" y="%row13a_y%" w="%content_width%" h="%listbox_advanced_height%"/>
+				<!-- rothko: maintainer page -->
+				<listitem name="{@about_us_hdr=About Us}">
+					<action function="page">about_us</action>
+				</listitem>
 				<listitem name="{@change_twrp_folder_btn=Change TWRP folder}">
 					<condition var1="tw_is_decrypted" var2="1"/>
 					<action function="page">changeTwrpFolder</action>
@@ -4100,6 +4104,81 @@
 			<action>
 				<touch key="back"/>
 				<action function="page">main</action>
+			</action>
+		</page>
+
+		<!-- rothko: who maintains this build, where to ask, whose work it stands on (@BUILD_VER@: verify-image.yml) -->
+		<page name="about_us">
+			<template name="page"/>
+
+			<text style="text_l">
+				<placement x="%col1_x_header%" y="%row3_header_y%"/>
+				<text>{@about_us_hdr=About Us}</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%col1_x_header%" y="%row4_header_y%"/>
+				<text>TWRP @BUILD_VER@</text>
+			</text>
+
+			<image>
+				<image resource="cogan17"/>
+				<placement x="%center_x%" y="%row6a_y%" placement="4"/>
+			</image>
+
+			<text style="text_l">
+				<placement x="%center_x%" y="%row10_y%" placement="5"/>
+				<text>Cogan17</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%center_x%" y="%row11_y%" placement="5"/>
+				<text>{@about_us_role=Recovery maintainer, Xiaomi 14T Pro (rothko)}</text>
+			</text>
+
+			<text style="text_m_accent">
+				<placement x="%center_x%" y="%row13_y%" placement="5"/>
+				<text>{@about_us_community=Community}</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%center_x%" y="%row14_y%" placement="5"/>
+				<text>Telegram: t.me/coganTWRP</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%center_x%" y="%row15_y%" placement="5"/>
+				<text>GitHub: github.com/cogan17</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%center_x%" y="%row16_y%" placement="5"/>
+				<text>Kernel: github.com/cogan17/Cogan-Kernel</text>
+			</text>
+
+			<text style="text_m_accent">
+				<placement x="%center_x%" y="%row18_y%" placement="5"/>
+				<text>{@about_us_credits=Credits}</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%center_x%" y="%row19_y%" placement="5"/>
+				<text>{@about_us_tree=Original device tree}: JonesqPacMan</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%center_x%" y="%row20_y%" placement="5"/>
+				<text>TWRP: TeamWin Recovery Project</text>
+			</text>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">advanced</action>
 			</action>
 		</page>
 

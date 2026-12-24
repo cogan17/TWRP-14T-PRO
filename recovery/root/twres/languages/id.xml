@@ -388,6 +388,11 @@
 		<string name="sel_lang_btn">Pilih Bahasa</string>
 		<string name="set_language_btn">Atur Bahasa</string>
 		<string name="advanced_hdr">Lainnya</string>
+		<string name="about_us_hdr">Tentang Kami</string>
+		<string name="about_us_role">Maintainer recovery Xiaomi 14T Pro (rothko)</string>
+		<string name="about_us_community">Komunitas</string>
+		<string name="about_us_credits">Kredit</string>
+		<string name="about_us_tree">Device tree asal</string>
 		<string name="copy_log_confirm">Salin log ke kartu SD?</string>
 		<string name="copying_log" version="2">Menyalin log ke kartu SD...</string>
 		<string name="copy_log_complete" version="2">Log Berhasil disalin.</string>

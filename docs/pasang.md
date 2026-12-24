@@ -19,6 +19,21 @@ Memasang TWRP ke Xiaomi 14T Pro (rothko) lewat **platform-tools** dan skrip `.ba
 
 ## Langkah
 
+### Pilih paket sesuai region
+
+Pemasangan pertama lewat PC memakai paket yang namanya **sama persis** dengan versi di *Setelan → Tentang ponsel* (tertulis tanpa `OS`, mis. `3.0.304.0.WNNMIXM`):
+
+| Region | Paket untuk HyperOS | Status |
+|---|---|---|
+| Indonesia | `OS3.0.302.0.WNNIDXM` | ✅ Diuji di HP |
+| Global | `OS3.0.304.0.WNNMIXM` | Belum diuji di HP, **DWYOR** |
+| Eropa (EEA) | `OS3.0.307.0.WNNEUXM` | Belum diuji di HP, **DWYOR** |
+| Rusia | `OS3.0.303.0.WNNRUXM` | Belum diuji di HP, **DWYOR** |
+| Turki | `OS3.0.302.0.WNNTRXM` | Belum diuji di HP, **DWYOR** |
+| Taiwan | `OS3.0.302.0.WNNTWXM` | Belum diuji di HP, **DWYOR** |
+
+Versimu lebih lama? Update HyperOS dulu ke versi di tabel. Lebih baru? Tunggu paketnya. Jangan memakai paket region atau versi lain lewat PC: Android bisa bootloop.
+
 1. **Unduh paket** TWRP (lihat [cara unduh](#cara-unduh-paket) di bawah), lalu **ekstrak semua isinya** ke dalam folder `platform-tools` (timpa kalau ada yang sama).
 2. Matikan HP. Tahan **Power + Volume Bawah** sampai muncul tulisan **FASTBOOT**.
 3. Sambungkan HP ke komputer dengan kabel.
@@ -37,15 +52,17 @@ Lanjut: [cara masuk TWRP →](masuk-twrp.md)
 
 **Tanpa PC — cara termudah (zip, sejak v1.4):**
 
-1. Di HP, buka **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** (atau [Telegram](https://t.me/coganTWRP)) → unduh **`PAKET-TWRP-rothko-<versi>.zip`**. Versinya harus **sama** dengan HyperOS-mu (*Setelan → Tentang ponsel*).
+1. Di HP, buka **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** (atau [Telegram](https://t.me/coganTWRP)) → unduh **`PAKET-TWRP-rothko-<versi>.zip`**. Sejak **v2.3** zip ini untuk semua versi HyperOS **stok**; versi selain yang tertulis di judul rilis **DWYOR**.
 2. [Masuk TWRP](masuk-twrp.md) → buka kunci dengan [pola](enkripsi-dan-pola.md).
 3. **Install** → buka folder `Download` → pilih zip itu → geser. **Tidak perlu diekstrak**, tidak perlu memilih partisi.
-4. Zip mengecek HP & file, menulis TWRP ke `vendor_boot`, lalu memeriksa ulang. Kalau ada yang tidak cocok, **tidak ada yang ditulis**.
+4. Zip mengecek HP & file, mencadangkan `vendor_boot` stok ke `/sdcard/STOK-14TPro` (kalau masih stok), memasang TWRP di atas bagian Android milik HP sendiri, lalu memeriksa ulang. Kalau ada yang tidak cocok, **tidak ada yang ditulis**.
 5. **Reboot → Recovery.**
 
 > ⚠️ Unduh hanya dari **Releases** atau **Telegram**, jangan dari tab *Actions* (file *artifact* di sana bukan untuk dipasang). Zip **v1.3 ke bawah** belum bisa di-flash di TWRP (muncul *Invalid zip file format*) — pakai cara Install Image di bawah.
 
-**Tanpa PC — cara Install Image:**
+> 💡 **Baru flash ROM stok di TWRP?** Flash zip ini juga **sebelum reboot**. Zip memasang TWRP ke slot yang akan dipakai ROM baru.
+
+**Tanpa PC — cara Install Image** (hanya kalau versi HyperOS-mu sama persis dengan nama file):
 
 1. Unduh **`TWRP-rothko-<versi>.img`** dari [Releases](https://github.com/cogan17/TWRP-14T-PRO/releases) atau [Telegram](https://t.me/coganTWRP).
 2. Di TWRP: **Install** → tombol **Install Image** → buka folder `Download` → pilih `TWRP-rothko-<versi>.img` (**bukan** `STOK-…`).

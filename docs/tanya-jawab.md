@@ -8,9 +8,9 @@ Pertanyaan yang sering muncul, dari pengalaman nyata di HP ini.
 
 ### Unduh dan pasang
 
-**File mana yang diunduh?** Dari **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** atau **[Telegram](https://t.me/coganTWRP)**, versi yang **sama dengan HyperOS-mu**. Jangan dari tab *Actions* — file *artifact* di sana untuk pengujian, bukan untuk dipasang.
+**File mana yang diunduh?** Dari **[Releases](https://github.com/cogan17/TWRP-14T-PRO/releases)** atau **[Telegram](https://t.me/coganTWRP)**, versi yang **sama dengan HyperOS-mu**. Tidak ada? Kalau TWRP/OrangeFox sudah terpasang, zip paket terbaru bisa untuk semua HyperOS stok (DWYOR). Jangan dari tab *Actions* — file *artifact* di sana untuk pengujian, bukan untuk dipasang.
 
-**Kenapa hanya untuk satu versi HyperOS?** Image TWRP/OrangeFox di sini **bukan image generik** seperti `boot.img` GKI. Selain recovery, `vendor_boot` berisi modul dan file boot Android yang disalin **persis** dari ROM stok versi itu. Di ROM atau versi lain recovery mungkin tetap terbuka, tapi Android bisa **bootloop**. Versi firmware selalu tertulis di judul tiap rilis. Terlanjur memasang di ROM lain? Kembalikan `vendor_boot` dari backup ROM-mu sendiri; file `STOK-…` di paket hanya cocok untuk firmware yang tertulis di namanya. Custom ROM (mis. berbasis ROM Vietnam) tidak didukung.
+**Kenapa `.bat` dan `.img` hanya untuk satu versi HyperOS?** Image TWRP/OrangeFox di sini **bukan image generik** seperti `boot.img` GKI. Selain recovery, `vendor_boot` berisi modul dan file boot Android yang disalin **persis** dari ROM stok versi itu. Di ROM atau versi lain recovery mungkin tetap terbuka, tapi Android bisa **bootloop**. Versi firmware selalu tertulis di judul tiap rilis. **Zip paket** (sejak v2.3 dan ofox-v1.10) tidak terikat versi, karena mengambil bagian Android itu dari HP sendiri; di FASTBOOT PC tidak bisa membacanya, jadi `.bat` tetap per versi. Terlanjur memasang di ROM lain? Kembalikan `vendor_boot` dari backup ROM-mu sendiri; file `STOK-…` di paket hanya cocok untuk firmware yang tertulis di namanya. Custom ROM (mis. berbasis ROM Vietnam) tidak didukung.
 
 **Bedanya `TWRP-…` dan `STOK-…`?** `TWRP-…` = memasang TWRP. `STOK-…` = **menghapus** TWRP, kembali ke bawaan Xiaomi. Keduanya ke `vendor_boot`, jadi jangan sampai tertukar.
 

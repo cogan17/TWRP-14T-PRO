@@ -9,6 +9,7 @@ echo.
 echo  ==================================================
 echo   UPDATE TWRP LEWAT TWRP - Xiaomi 14T Pro / rothko
 echo   Untuk firmware @VERSION@
+echo   @KET@
 echo  ==================================================
 echo.
 echo  Untuk HP yang SUDAH punya TWRP. Tidak perlu mode FASTBOOT.
