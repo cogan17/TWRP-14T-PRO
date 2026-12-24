@@ -356,6 +356,7 @@ Buka lewat **ikon roda gigi** di tab **Pilihan**.
 | **Cadangkan** | Aktifkan Kompresi, Verifikasi Digest, Partisi cadangan cepat | ✅ |
 | **Daerah** | **Zona Waktu** → *(UTC +7) Bangkok, Hanoi, Jakarta*, **Gunakan Format 24 jam**, **Bahasa** | ✅ |
 | **Tentang** | Versi, perangkat, kredit | ✅ |
+| **Tentang Kami** | Maintainer, komunitas dan kredit build ini | ✅ |
 
 **Setel ulang ke default** hanya mengembalikan pengaturan OrangeFox — data HP tidak tersentuh.
 
@@ -367,6 +368,8 @@ Update HyperOS menimpa `vendor_boot`, jadi OrangeFox hilang setelah update — i
 2. [Kembali ke stok](#16-kembali-ke-twrp-atau-stok) — OTA sering gagal kalau partisi masih termodifikasi.
 3. Update dari **Setelan** HyperOS. **Jangan wipe** — data ikut terbawa.
 4. Pasang OrangeFox **versi yang cocok dengan HyperOS baru**. Belum ada di Releases atau Telegram? Tunggu, atau pakai stok dulu.
+
+Mem-flash **ROM stok penuh dari OrangeFox**? Sejak ofox-v1.10 OrangeFox memasang dirinya ke ROM baru itu dan melaporkannya di layar. **DWYOR**, belum diuji di HP. Kalau tertulis GAGAL, ROM baru tetap bisa dinyalakan, tapi tanpa OrangeFox.
 
 > ⛔ Jangan pakai menu OTA OrangeFox untuk HyperOS stok. Jangan restore Data dari versi HyperOS lama. Detail: [Update HyperOS](../update-hos.md).
 

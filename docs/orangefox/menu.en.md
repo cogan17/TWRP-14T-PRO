@@ -69,7 +69,7 @@ Same rules as TWRP: **Data** doesn't include internal storage, restore Data only
 
 On this phone the recovery lives in **`vendor_boot`**, split in two parts like stock. OrangeFox features that **repack the recovery** or **write to `boot`/`init_boot`** are untested with that layout and can leave the recovery or Android unable to boot:
 
-- **Flash current OrangeFox** and **auto-reflash OrangeFox after flashing a ROM** — hidden in ofox-v1.0.
+- **Flash current OrangeFox** and **auto-reflash OrangeFox after flashing a ROM** — hidden in ofox-v1.0. Since ofox-v1.10 reinstalling after a stock ROM flash happens by itself, in a way that is safe for this layout.
 - **Fix recovery bootloop**, **Inject OrangeFox** — if they show up, don't use them.
 - **Install Magisk / KernelSU from recovery** (under *More*) — install root via [Root & Kernel](../root-dan-kernel.en.md) instead.
 - **Install Ramdisk** and **Flash to both slots** on the Install Image page, **Switch slots** under Reboot.

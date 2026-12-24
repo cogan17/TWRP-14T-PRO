@@ -27,7 +27,7 @@
 </p>
 
 > [!WARNING]
-> **Stock HyperOS only, with exactly the firmware version in the release title** (e.g. `OS3.0.302.0.WNNIDXM`; *Settings → About phone* shows `3.0.302.0.WNNIDXM`, sometimes with a suffix such as `.C07`). Other versions and **custom ROMs** can **bootloop**. [Why?](docs/tanya-jawab.en.md#download-and-install) · [Return to stock](docs/kembali-ke-stok.en.md)
+> **Stock HyperOS only.** The package zip flashed from **TWRP/OrangeFox** works on every version (since v2.3 and ofox-v1.10; anything but the version in the release title is **DWYOR**, at your own risk). The **`.bat` files and the `.img`** are only for **exactly** the version in the package name; there are packages for [Indonesia and 5 more regions](docs/pasang.en.md#pick-the-package-for-your-region) (e.g. `OS3.0.302.0.WNNIDXM`; *Settings → About phone* shows `3.0.302.0.WNNIDXM`, sometimes with a suffix such as `.C07`). The wrong version or a **custom ROM** can **bootloop**. [Why?](docs/tanya-jawab.en.md#download-and-install) · [Return to stock](docs/kembali-ke-stok.en.md)
 
 > [!CAUTION]
 > **Know the risks.** A wrong flash, wipe or restore can lose data or leave the phone unusable. Keep important backups off the phone. Every action in recovery is your decision; the maintainer/developer accepts no responsibility for damage or data loss.

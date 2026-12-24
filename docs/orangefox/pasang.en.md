@@ -37,9 +37,11 @@ What's in the package:
 2. [Enter TWRP](../masuk-twrp.en.md) → **Install** → pick that zip → swipe.
 3. Wait for **Berhasil** (*success*) → **Reboot → Recovery**.
 
-The zip checks the phone and the file, writes OrangeFox to `vendor_boot`, then reads it back. If anything doesn't match, **nothing is written**.
+The zip checks the phone and the file, backs up a stock `vendor_boot` to `/sdcard/STOK-14TPro` (if it is still stock), installs OrangeFox on top of the phone's own Android part, then reads it back. That is why the zip (since ofox-v1.10) fits every stock HyperOS; anything but the version in the release title is **DWYOR** (at your own risk). If anything doesn't match, **nothing is written**.
 
 ### From a PC (FASTBOOT)
+
+Use the package for your region and HyperOS version: [region table](../pasang.en.md#pick-the-package-for-your-region).
 
 1. Extract the package into the **platform-tools** folder.
 2. Power off → hold **Power + Volume Down** until **FASTBOOT** → plug in the cable.

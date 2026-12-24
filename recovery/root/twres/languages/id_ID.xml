@@ -272,6 +272,11 @@
 		<string name="kb_vibration">Getaran Papan Ketik:</string>
 		<string name="act_vibration">Aksi Getaran:</string>
 		<string name="advanced_hdr">Lanjutan</string>
+		<string name="about_us_hdr">Tentang Kami</string>
+		<string name="about_us_role">Maintainer recovery Xiaomi 14T Pro (rothko)</string>
+		<string name="about_us_community">Komunitas</string>
+		<string name="about_us_credits">Kredit</string>
+		<string name="about_us_tree">Device tree asal</string>
 		<string name="copy_log_confirm">Salin Log ke kartu SD</string>
 		<string name="copying_log">Menyalin Log ke kartu SD...</string>
 		<string name="copy_log_complete">Log disalin</string>
@@ -970,8 +975,8 @@
 		
 		<!-- About -->
 		<string name="abt_maintainer">Pemelihara</string>
-		<string name="abt_fd">Pembuat tema &amp; amp;  perancang</string>
-		<string name="abt_bork">CEO, Situs &amp; amp;  UI</string>
+		<string name="abt_fd">Pembuat tema &amp; perancang</string>
+		<string name="abt_bork">CEO, Situs &amp; UI</string>
 		<string name="abt_dj">Sistem bentukan, pengelola legenda</string>
 		<string name="abt_front">Pengembang frontend</string>
 		<string name="abt_back">Pengembang garis belakang</string>

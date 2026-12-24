@@ -44,6 +44,11 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      sha: ${{ steps.info.outputs.sha }}
+      version: ${{ env.VERSION }}
+      build_ver: ${{ env.BUILD_VER }}
+      twrp_rel: ${{ steps.ofox.outputs.twrp_rel }}
     defaults:
       run:
         shell: bash
@@ -52,14 +57,17 @@ jobs:
         with:
           path: repo
           # after a build: the commit that was built (both variants), so binary, overlay, labels and tag agree
-          ref: ${{ github.event.workflow_run.head_sha || (env.VARIANT == 'ofox' && 'orangefox' || '') }}
+          # by hand: the branch it was started on (a test build of a feat/ branch); from the default branch, ofox means orangefox
+          ref: ${{ github.event.workflow_run.head_sha || (env.VARIANT == 'ofox' && github.ref_name == github.event.repository.default_branch && 'orangefox' || '') }}
 
       # firmware the device tree was extracted from (written by "Extract stock blobs")
       - name: Load firmware info
+        id: info
         env:
           INPUT_STOCK_RUN: ${{ inputs.stock_run_id }}
         run: |
           . repo/.github/firmware.env
+          echo "sha=$(git -C repo rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           if [ "$VARIANT" = ofox ]; then
             # OrangeFox has its own notes and tags: newest "## ofox-vX.Y" of CHANGELOG-orangefox.md
@@ -135,6 +143,14 @@ jobs:
           Tanggal     : $(date -u '+%Y-%m-%d %H:%M UTC')
           Cek keaslian: gh attestation verify <file> --repo cogan17/TWRP-14T-PRO
           INFO
+          # the About Us page shows the same version
+          { grep -rlF '@BUILD_VER@' repo/recovery/root || true; } | xargs -r sed -i "s/@BUILD_VER@/$BUILD_VER/g"
+          # vbtool puts this recovery into any phone's own vendor_boot (package zip; in OrangeFox also after a ROM)
+          (cd repo/.github/scripts/vbtool && [ -z "$(gofmt -l .)" ] && go vet . && go test . && export CGO_ENABLED=0 &&
+            go build -o "$RUNNER_TEMP/vbtool" . && GOARCH=arm64 go build -trimpath -ldflags='-s -w -buildid=' -o "$GITHUB_WORKSPACE/vbtool" .)
+          if [ "$VARIANT" = ofox ]; then
+            install -m755 vbtool repo/release/pasang-universal.sh repo/recovery/root/system/bin/
+          fi
           python3 - <<'EOF'
           import os
           d = open('all.cpio', 'rb').read()
@@ -261,88 +277,31 @@ jobs:
           else d="lib/modules: twrp $([ -d "$mt" ] && echo ada || echo hilang), stok $nm file"; ds=2; fi
           check "lib/modules identical to stock ($nm files)" '[ "$ds" = 0 ]'
           [ "$ds" = 0 ] || echo "::warning title=modules diff::$(echo "$d" | head -20 | tr '\n' ';')"
+          # the universal install, on the real stock image: vbtool compares its own result with both sources, and
+          # Google's tools read it once more. It must also refuse a stock image with one flipped byte.
+          vb=$RUNNER_TEMP/vbtool
+          check "universal install: stock Android part + this recovery" 'repo/.github/scripts/cek_universal.sh "$vb" stock/vendor_boot.img twrp/vendor_boot.img uni.img'
+          cp stock/vendor_boot.img rusak.img && printf '\125' | dd of=rusak.img bs=1 seek=5000000 conv=notrunc status=none
+          check "universal install refuses a damaged vendor_boot" '! cmp -s rusak.img stock/vendor_boot.img && ! "$vb" swap rusak.img twrp/vendor_boot.img rusak-hasil.img && [ ! -e rusak-hasil.img ]'
+          check "About Us shows the version" '[ "$(grep -rlF "$BUILD_VER" r-twrp/twres/portrait.xml r-twrp/twres/pages/settings.xml 2>/dev/null | wc -l)" = 1 ] && ! grep -rqF "@BUILD_VER@" r-twrp/twres'
           exit $bad
 
       - name: OrangeFox package
+        id: ofox
         if: env.VARIANT == 'ofox'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # every text file of the package, once all are written: no @NAME@ may be left. grep status 1 = clean;
-          # 0 = found, 2 = scan failed. (A "! grep" line never stopped the step: bash -e ignores negated commands.)
-          leftover() { local o s=0; o=$(grep -rlE '@[A-Z0-9_]+@' "$1" --include='*.bat' --include='*.txt' --include='*.html' --include='*.sh' --include=update-binary --include=updater-script) || s=$?
-            [ "$s" = 1 ] || { echo "::error title=Template::placeholder left or scan failed (grep $s): $(echo $o)"; return 1; }; }
-          o=OrangeFox-rothko-$VERSION.img; t=TWRP-rothko-$VERSION.img; s=STOK-vendor_boot-$VERSION.img
-          mkdir ofox && cp twrp/vendor_boot.img ofox/$o && cp stock/vendor_boot.img ofox/$s
           # the way back to TWRP: the newest published TWRP release with an image for this firmware; its tag
           # is the label, and the download must match that release's digest (a test artifact can't slip in)
+          t=TWRP-rothko-$VERSION.img; mkdir rilis
           rel=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[] | select(.draft | not) | select(.tag_name | test(\"^v[0-9]\")) | select(any(.assets[]; .name == \"$t\"))][0].tag_name // empty")
           [ -n "$rel" ] || { echo "::error title=TWRP belum dirilis::no TWRP release with $t: run Verify for TWRP on this firmware first"; exit 1; }
-          gh release download "$rel" -R "$GITHUB_REPOSITORY" -p "$t" -D ofox
+          gh release download "$rel" -R "$GITHUB_REPOSITORY" -p "$t" -D rilis
           want=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$rel" --jq ".assets[] | select(.name == \"$t\") | .digest")
-          [ "sha256:$(sha256sum "ofox/$t" | cut -d' ' -f1)" = "$want" ] || { echo "::error title=TWRP image::$t from $rel does not match its release digest ($want)"; exit 1; }
-          sum() { sha256sum "ofox/$1" | cut -d' ' -f1; }
-          os=$(sum $o); ts=$(sum $t); ss=$(sum $s)
-          # the TWRP package files, filled in for one image; "TWRP" in their text becomes OrangeFox
-          fill() { sed -e "s/@VERSION@/$VERSION/g" -e "s/@TWRP_IMG@/$1/g" -e "s/@TWRP_SHA256@/$2/g" \
-                       -e "s/@STOCK_IMG@/$s/g" -e "s/@STOCK_SHA256@/$ss/g" "${@:3}"; }
-          fox='s/TWRP/OrangeFox/g'; crlf='s/$/\r/'
-          fill $o $os -e "$fox" -e "$crlf" repo/release/1-PASANG-TWRP.bat > ofox/1-PASANG-ORANGEFOX.bat
-          fill $o $os -e "$fox" -e "$crlf" repo/release/2-KEMBALIKAN-STOK.bat > ofox/2-KEMBALIKAN-STOK.bat
-          fill $t $ts -e "$crlf" repo/release/1-PASANG-TWRP.bat > ofox/3-KEMBALI-KE-TWRP.bat
-          # the artifact zip itself flashes OrangeFox in TWRP (Install), with the same checks as the TWRP zip
-          a=META-INF/com/google/android; mkdir -p ofox/$a
-          fill $o $os -e "$fox" repo/release/$a/update-binary > ofox/$a/update-binary
-          fill $o $os repo/release/$a/updater-script > ofox/$a/updater-script
-          fill $o $os repo/release/twrp-update.sh > ofox/twrp-update.sh
-          # the guide names all three images and both versions
-          sed -e "s/@VERSION@/$VERSION/g" -e "s/@OFOX_VER@/$BUILD_VER/g" -e "s/@TWRP_VER@/$rel/g" \
-              -e "s/@TWRP_IMG@/$t/g" -e "s/@STOCK_IMG@/$s/g" -e "$crlf" \
-              repo/release/orangefox/PANDUAN-ORANGEFOX.html > ofox/PANDUAN-ORANGEFOX.html
-          cat > ofox/BACA-SAYA.txt <<EOF
-          OrangeFox $BUILD_VER untuk Xiaomi 14T Pro (rothko) - firmware $VERSION
-          Data di HP tidak dihapus oleh paket ini. Panduan lengkap:
-          https://github.com/$GITHUB_REPOSITORY/blob/HEAD/docs/orangefox/README.md
-
-          ISI
-            1-PASANG-ORANGEFOX.bat : pasang OrangeFox lewat PC (FASTBOOT)
-            2-KEMBALIKAN-STOK.bat  : kembalikan vendor_boot stok (tanpa recovery kustom)
-            3-KEMBALI-KE-TWRP.bat  : pasang lagi TWRP $rel lewat PC (FASTBOOT)
-            $o
-            $t
-            $s
-            PANDUAN-ORANGEFOX.html : panduan lengkap, bisa dibuka offline
-            META-INF, twrp-update.sh : supaya zip ini bisa di-flash di TWRP
-
-          CARA PASANG
-            Lewat TWRP : salin zip ini ke HP (tidak perlu diekstrak),
-                         lalu di TWRP pilih Install > zip ini > geser.
-            Lewat OrangeFox (update): Berkas > ketuk zip ini > Pasang Zip.
-            Lewat PC   : ekstrak ke folder platform-tools, HP di FASTBOOT
-                         (Power + Volume Bawah), klik dua kali 1-PASANG-ORANGEFOX.bat.
-            Lalu Reboot > System (bukan Recovery: recovery yang bermasalah
-            akan terus terulang). Masuk OrangeFox dari HP mati:
-            tahan Power + Volume Atas.
-
-          KEMBALI
-            Ke TWRP : HP di FASTBOOT, klik dua kali 3-KEMBALI-KE-TWRP.bat.
-            Ke stok : HP di FASTBOOT, klik dua kali 2-KEMBALIKAN-STOK.bat.
-            HP terus masuk recovery? Tahan Power + Volume Bawah sampai FASTBOOT.
-
-          JANGAN: reset pabrik / Format Data dari recovery (memicu FRP),
-                  OTA dan pasang Magisk/KernelSU dari menu OrangeFox.
-          Di OrangeFox, "Muat" = Mount. Memasang file lewat Berkas.
-
-          SHA256
-            $os  $o
-            $ts  $t
-            $ss  $s
-          EOF
-          sed -i 's/$/\r/' ofox/BACA-SAYA.txt
-          leftover ofox
-          command -v zip >/dev/null 2>&1 || { sudo apt-get update -q && sudo apt-get install -y -q zip; }
-          (cd ofox && zip -qr "../PAKET-OrangeFox-rothko-$VERSION.zip" .)
-          echo "::notice title=OrangeFox $BUILD_VER::$o sha256 $os; TWRP $rel $ts"
+          [ "sha256:$(sha256sum "rilis/$t" | cut -d' ' -f1)" = "$want" ] || { echo "::error title=TWRP image::$t from $rel does not match its release digest ($want)"; exit 1; }
+          echo "twrp_rel=$rel" >> "$GITHUB_OUTPUT"
+          ACUAN=$VERSION repo/.github/scripts/paket.sh stock/vendor_boot.img twrp/vendor_boot.img vbtool ofox "rilis/$t" "$rel"
 
       # kept before publishing, so a failed publish never loses the package
       - uses: actions/upload-artifact@v4
@@ -372,7 +331,7 @@ jobs:
           fi
           zip="PAKET-OrangeFox-rothko-$VERSION.zip"
           os=$(sha256sum "ofox/OrangeFox-rothko-$VERSION.img" | cut -d' ' -f1)
-          (cd repo && .github/scripts/release_notes.sh "$BUILD_VER" "$VERSION" "$os" "$GH_REPO") > /tmp/notes.md
+          (cd repo && REGION=1 .github/scripts/release_notes.sh "$BUILD_VER" "$VERSION" "$os" "$GH_REPO") > /tmp/notes.md
           if ! gh release create "$BUILD_VER" "$zip" "ofox/OrangeFox-rothko-$VERSION.img" "ofox/STOK-vendor_boot-$VERSION.img" --target "$(git -C repo rev-parse HEAD)" --prerelease --title "OrangeFox $BUILD_VER · $VERSION" --notes-file /tmp/notes.md 2>/tmp/rel.err; then
             echo "::error title=Pre-release gagal::$(tr '\n' ' ' </tmp/rel.err | sed 's/%/%25/g')"
             exit 1
@@ -383,29 +342,7 @@ jobs:
       - name: Package for end users
         if: env.VARIANT == 'twrp'
         run: |
-          # every text file of the package, once all are written: no @NAME@ may be left. grep status 1 = clean;
-          # 0 = found, 2 = scan failed. (A "! grep" line never stopped the step: bash -e ignores negated commands.)
-          leftover() { local o s=0; o=$(grep -rlE '@[A-Z0-9_]+@' "$1" --include='*.bat' --include='*.txt' --include='*.html' --include='*.sh' --include=update-binary --include=updater-script) || s=$?
-            [ "$s" = 1 ] || { echo "::error title=Template::placeholder left or scan failed (grep $s): $(echo $o)"; return 1; }; }
-          t=TWRP-rothko-$VERSION.img; s=STOK-vendor_boot-$VERSION.img
-          mkdir dist
-          cp twrp/vendor_boot.img dist/$t
-          cp stock/vendor_boot.img dist/$s
-          ts=$(sha256sum dist/$t | cut -d' ' -f1); ss=$(sha256sum dist/$s | cut -d' ' -f1)
-          fill() { sed -e "s/@VERSION@/$VERSION/g" -e "s/@TWRP_IMG@/$t/g" -e "s/@TWRP_SHA256@/$ts/g" \
-                       -e "s/@STOCK_IMG@/$s/g" -e "s/@STOCK_SHA256@/$ss/g" "$@"; }
-          for f in repo/release/*; do
-            [ -f "$f" ] || continue
-            # Windows scripts and notes: fill in names and hashes, CRLF line endings
-            fill -e 's/$/\r/' "$f" > "dist/$(basename "$f")"
-          done
-          # makes the package zip flashable in TWRP (Install); runs on the phone, so LF
-          a=META-INF/com/google/android; mkdir -p dist/$a
-          for f in update-binary updater-script; do fill "repo/release/$a/$f" > "dist/$a/$f"; done
-          leftover dist
-          command -v zip >/dev/null 2>&1 || { sudo apt-get update -q && sudo apt-get install -y -q zip; }
-          (cd dist && zip -qr "../PAKET-TWRP-rothko-$VERSION.zip" .)
-          echo "::notice title=Paket siap::$t sha256 $ts; $s sha256 $ss"
+          ACUAN=$VERSION repo/.github/scripts/paket.sh stock/vendor_boot.img twrp/vendor_boot.img vbtool dist
 
       # kept before publishing, so a failed publish (or replace) never loses the package
       - uses: actions/upload-artifact@v4
@@ -431,7 +368,7 @@ jobs:
         run: |
           zip="PAKET-TWRP-rothko-$VERSION.zip"
           ts=$(sha256sum "dist/TWRP-rothko-$VERSION.img" | cut -d' ' -f1)
-          (cd repo && .github/scripts/release_notes.sh "$BUILD_VER" "$VERSION" "$ts" "$GH_REPO") > /tmp/notes.md
+          (cd repo && REGION=1 .github/scripts/release_notes.sh "$BUILD_VER" "$VERSION" "$ts" "$GH_REPO") > /tmp/notes.md
           # every version keeps its own release: never overwrite one by accident
           if gh release view "$BUILD_VER" >/dev/null 2>&1; then
             if [ "$REPLACE" != true ]; then
@@ -448,3 +385,70 @@ jobs:
           (cd repo && .github/scripts/annotate_tag.sh "$BUILD_VER" "$VERSION" "$GH_REPO")
           echo "::notice title=Pre-release::$BUILD_VER · $VERSION -> $zip"
 
+  # the same recovery for the other regions in .github/scripts/regions.txt. Nothing is built again: vbtool puts it on
+  # each region's own Android part, exactly what the package zip does on a phone. One region failing stops only that one.
+  region:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        kode: [MIXM, EUXM, RUXM, TRXM, TWXM]
+    defaults:
+      run:
+        shell: bash
+    env:
+      ACUAN: ${{ needs.verify.outputs.version }}
+      BUILD_VER: ${{ needs.verify.outputs.build_ver }}
+      TWRP_REL: ${{ needs.verify.outputs.twrp_rel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+          ref: ${{ needs.verify.outputs.sha }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: PAKET-${{ env.VARIANT == 'ofox' && 'OrangeFox' || 'TWRP' }}-rothko-${{ needs.verify.outputs.version }}
+          path: acuan
+
+      - name: Region package
+        run: |
+          r=$(grep "^${{ matrix.kode }} " repo/.github/scripts/regions.txt)
+          read -r _ _ _ VERSION sha rom <<< "$r"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"; export VERSION
+          sudo apt-get -o Acquire::Retries=3 install -y lz4 zstd cpio >/dev/null
+          git clone -q --depth 1 https://android.googlesource.com/platform/system/tools/mkbootimg ~/mkbootimg
+          git clone -q --depth 1 https://android.googlesource.com/platform/external/avb ~/avb
+          (cd repo/.github/scripts/vbtool && CGO_ENABLED=0 go build -o "$RUNNER_TEMP/vbtool" .)
+          python3 repo/.github/scripts/ota_partition.py "$VERSION/$rom" vendor_boot "$sha" stok.img
+          [ "$("$RUNNER_TEMP/vbtool" info stok.img)" = "STOK $VERSION" ]
+          gabung() { repo/.github/scripts/cek_universal.sh "$RUNNER_TEMP/vbtool" stok.img "acuan/$1-rothko-$ACUAN.img" "$1.img"; }
+          if [ "$VARIANT" = ofox ]; then
+            gabung OrangeFox; gabung TWRP
+            repo/.github/scripts/paket.sh stok.img OrangeFox.img acuan/vbtool paket TWRP.img "$TWRP_REL"
+          else
+            gabung TWRP
+            repo/.github/scripts/paket.sh stok.img TWRP.img acuan/vbtool paket
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PAKET-${{ env.VARIANT == 'ofox' && 'OrangeFox' || 'TWRP' }}-rothko-${{ env.VERSION }}
+          path: paket/
+
+      - uses: actions/attest@v4
+        with:
+          subject-path: PAKET-*-rothko-${{ env.VERSION }}.zip
+
+      - name: Add to the pre-release
+        if: github.event_name == 'workflow_run' || inputs.rilis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # a release never changes once published: only add to the one this very commit made, and never overwrite
+          c=$(gh api "repos/$GH_REPO/commits/$BUILD_VER" --jq .sha)
+          [ "$c" = "${{ needs.verify.outputs.sha }}" ] || { echo "::notice title=Sudah dirilis::$BUILD_VER is from ${c:0:7}; this package stays an artifact"; exit 0; }
+          gh release upload "$BUILD_VER" PAKET-*-rothko-"$VERSION".zip
