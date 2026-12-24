@@ -1,7 +1,7 @@
 <h1 align="center">TWRP · Xiaomi 14T Pro</h1>
 
 <p align="center">
-  <img src="https://files.catbox.moe/66e3dq.png" alt="TWRP + Xiaomi" width="220"/>
+  <img src="recovery/root/twres/images/cogan17.png" alt="Cogan17" width="160"/>
 </p>
 
 <p align="center">
@@ -12,15 +12,18 @@
   <b><img src="https://flagcdn.com/24x18/id.png" width="22" alt=""> Bahasa Indonesia</b> &nbsp;·&nbsp; <a href="README.en.md"><img src="https://flagcdn.com/24x18/gb.png" width="22" alt=""> English</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/cogan17/TWRP-14T-PRO/releases/tag/v2.2"><b>⬇️ Unduh TWRP</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/cogan17/TWRP-14T-PRO/releases/tag/ofox-v1.9"><b>🦊 Unduh OrangeFox</b></a>
-  &nbsp;·&nbsp;
-  <a href="docs/pasang.md"><b>📖 Panduan</b></a>
-  &nbsp;·&nbsp;
-  <a href="CHANGELOG.md"><b>📝 Catatan Rilis</b></a>
-</p>
+<table align="center">
+<tr>
+  <td valign="top"><details><summary><b>Unduh</b></summary>
+    <a href="https://github.com/cogan17/TWRP-14T-PRO/releases/tag/v2.2"><b>🔵&nbsp;TWRP</b></a><br>
+    <a href="https://github.com/cogan17/TWRP-14T-PRO/releases/tag/ofox-v1.9"><b>🦊&nbsp;OrangeFox</b></a><br>
+    <a href="https://github.com/cogan17/TWRP-14T-PRO/releases/tag/v2.3"><b>🧪&nbsp;Beta&nbsp;TWRP</b></a><br>
+    <a href="https://github.com/cogan17/TWRP-14T-PRO/releases/tag/ofox-v1.10"><b>🧪&nbsp;Beta&nbsp;OFOX</b></a>
+  </details></td>
+  <td valign="top"><a href="docs/pasang.md"><b>📖&nbsp;Panduan</b></a></td>
+  <td valign="top"><a href="CHANGELOG.md"><b>📝&nbsp;Catatan Rilis</b></a></td>
+</tr>
+</table>
 
 <p align="center">
   <b>💬 Komunitas:</b> <a href="https://t.me/coganTWRP"><b>Telegram</b></a> · <a href="https://www.facebook.com/groups/2221961848351895/"><b>Facebook</b></a>
